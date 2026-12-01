@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Command Inbox — Gmail redesign | Kanishka Saxena</title>
+<meta name="description" content="Gmail — Sales Command Inbox: an independent speculative redesign of the Gmail desktop inbox for a sales manager. Product design case study by Kanishka Saxena.">
+<meta name="theme-color" content="#0B57D0">
+<script>try{var t=localStorage.getItem("kanishka-portfolio-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Kalam:wght@400;700&display=swap">
+<style>
+/* VOICE  portfolio case study in Kanishka's shared shell: short read first, full read on demand
+   IDEA   the page behaves like Gmail itself: its blue, its chips, a drawer that opens on what you pick, notes scribbled on screens
+   PICTURE annotated real screens: a before/after slider, a screen viewer with hotspots, a step-through SwiftShip story
+   COLOUR white paper, ink, Gmail blue leads, risk red, waiting amber, done green; deep blue bands for the turn and the close
+   TYPE   Bricolage Grotesque display, DM Sans text, DM Mono labels, Kalam handwritten notes (the portfolio's system)
+   LAYOUT hero text left, inbox right; each chapter = number, one-line title, one visual; extra detail only in Full mode */
+:root{
+  --paper:#FFFFFF;--tint:#F2F6FC;--card:#FFFFFF;
+  --ink:#16191F;--ink-2:#3C4250;--muted:#5E6573;--line:rgba(22,25,31,.12);--line-2:rgba(22,25,31,.26);
+  --blue:#0B57D0;--blue-soft:#D3E3FD;--red:#B3261E;--red-soft:#FCE8E6;--amber:#8A4F00;--amber-soft:#FEF0D6;--green:#146C2E;--green-soft:#E6F4EA;
+  --band:#0A3F99;--b-ink:#FFFFFF;--b-muted:rgba(255,255,255,.78);--b-line:rgba(255,255,255,.22);--b-card:rgba(255,255,255,.08);
+  --hand:#C5221F;--mark:#E8710A;
+  --ff-d:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;--ff-b:"DM Sans",system-ui,sans-serif;--ff-m:"DM Mono",ui-monospace,monospace;--ff-h:"Kalam","Segoe Print",cursive;
+  --wide:1240px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101318;--tint:#151A22;--card:#191E27;--ink:#ECEEF2;--ink-2:#C9CDD5;--muted:#9AA1AD;--line:rgba(236,238,242,.12);--line-2:rgba(236,238,242,.26);
+  --blue:#A8C7FA;--blue-soft:#1E3358;--red:#F2B8B5;--red-soft:#3B1F1D;--amber:#F6C26B;--amber-soft:#3A2D14;--green:#8CD3A0;--green-soft:#17301F;--band:#0B2557;--hand:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101318;--tint:#151A22;--card:#191E27;--ink:#ECEEF2;--ink-2:#C9CDD5;--muted:#9AA1AD;--line:rgba(236,238,242,.12);--line-2:rgba(236,238,242,.26);
+  --blue:#A8C7FA;--blue-soft:#1E3358;--red:#F2B8B5;--red-soft:#3B1F1D;--amber:#F6C26B;--amber-soft:#3A2D14;--green:#8CD3A0;--green-soft:#17301F;--band:#0B2557;--hand:#FF8A80;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 var(--ff-b);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{margin:0;font-family:var(--ff-d);font-weight:700;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+p{margin:0}
+figure{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:calc(var(--wide) + 96px);margin:0 auto;padding-inline:max(16px,min(4vw,48px))}
+.ch{padding-block:clamp(64px,8vw,112px)}
+.tint{background:var(--tint)}
+.band{background:var(--band);color:var(--b-ink)}
+.mono{font-family:var(--ff-m);font-size:13px;letter-spacing:.04em;color:var(--muted)}
+.hand{font-family:var(--ff-h);color:var(--hand);line-height:1.2}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--ink-2);max-width:52ch}
+.cap{font-size:14px;color:var(--muted);margin-top:10px;max-width:72ch}
+.zoom{cursor:zoom-in}
+
+/* bar */
+.bar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:600;font-size:15px;white-space:nowrap}
+.brand span{color:var(--muted);font-weight:400}
+.brand b{font-weight:600}.brand .ini{display:none}
+.now{margin-left:auto;font-size:13.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now b{font-family:var(--ff-m);font-weight:400;color:var(--ink);margin-right:6px}
+.seg{display:inline-flex;padding:3px;border-radius:99px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2);flex:none}
+.seg button{border:0;background:transparent;cursor:pointer;border-radius:99px;padding:5px 12px;font-size:13.5px;min-height:32px}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pill{background:var(--card);border:1px solid var(--line-2);border-radius:99px;padding:6px 13px;cursor:pointer;font-size:13.5px;white-space:nowrap;min-height:36px;flex:none}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--blue)}
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:100vw;max-height:100vh}
+dialog::backdrop{background:rgba(8,14,28,.6)}
+.sheet{width:min(420px,calc(100vw - 32px));background:var(--card);border-radius:16px;padding:20px}
+.sheet a{display:grid;grid-template-columns:34px minmax(0,1fr);gap:8px;padding:10px 4px;text-decoration:none;color:inherit;border-top:1px solid var(--line);font-size:15px}
+.sheet a span:first-child{font-family:var(--ff-m);font-size:13px;color:var(--muted)}
+.x{float:right;background:transparent;border:0;cursor:pointer;color:var(--muted);font-size:14px;padding:4px 8px}
+.lb{position:relative;width:min(1400px,calc(100vw - 24px));background:var(--card);border-radius:12px;padding:12px}
+.lb img{width:100%;max-height:calc(100vh - 110px);object-fit:contain}
+.lb p{font-size:14px;color:var(--muted);padding:8px 4px 0}
+.lb .x{position:absolute;right:18px;top:18px;background:var(--ink);color:var(--paper);border-radius:99px;padding:6px 12px}
+
+/* reading mode */
+.short [data-x]{display:none!important}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15.5px;border-radius:99px;padding:12px 22px;text-decoration:none;border:0;min-height:48px;cursor:pointer}
+.btn.primary{background:var(--blue);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0B1B3A}
+.btn.ghost{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink);background:transparent}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(36px,5vw,72px) clamp(28px,3vw,40px)}
+.tag{display:inline-flex;gap:8px;align-items:center;font-family:var(--ff-m);font-size:13px;padding:6px 12px;border-radius:99px;background:var(--blue-soft);color:var(--blue)}
+.hero h1{font-size:clamp(40px,4.8vw,66px);font-weight:800;letter-spacing:-.04em;line-height:1;margin:20px 0 20px;max-width:13ch}
+.hero h1 u{text-decoration:none;background:linear-gradient(176deg,transparent 62%,var(--blue-soft) 62%,var(--blue-soft) 92%,transparent 92%)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.picker{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:470px}
+.picker button{text-align:left;cursor:pointer;border:0;border-radius:14px;padding:12px 14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2);display:grid;gap:2px}
+.picker b{font-family:var(--ff-d);font-size:17px}
+.picker small{font-size:13.5px;color:var(--muted)}
+.picker button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px var(--blue);background:var(--blue-soft)}
+.heroshot{position:relative}
+.heroshot .n1,.heroshot .n2{position:absolute;font-size:clamp(15px,1.5vw,20px);transform:rotate(-4deg);white-space:nowrap}
+.heroshot .n1{left:4%;top:-9%}
+.heroshot .n2{right:2%;top:-9%;transform:rotate(3deg)}
+.heroshot svg.arw{position:absolute;overflow:visible;pointer-events:none}
+.heroshot path{fill:none;stroke:var(--hand);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.shot{position:relative;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12),0 14px 40px -16px rgba(16,24,40,.35)}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);margin-top:clamp(28px,4vw,48px)}
+.sum>div{padding:20px;border-right:1px solid var(--line)}
+.sum>div:last-child{border-right:0}
+.sum b{display:block;font-family:var(--ff-m);font-weight:400;font-size:13px;color:var(--muted);margin-bottom:6px}
+.sum p{font-size:15px}
+
+/* chapter opener */
+.op{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.op h2{font-size:clamp(30px,3.6vw,48px);margin-top:12px}
+.band .mono,.band .lede{color:var(--b-muted)}
+
+/* problem rows */
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:8px}
+.row>div{padding:14px 16px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:15px;height:100%;display:flex;align-items:center}
+.row .mail{font-family:var(--ff-d);font-weight:600;font-size:16px}
+.row .cost{background:var(--red-soft);box-shadow:none;color:var(--red);font-weight:600}
+.row i{font-style:normal;color:var(--muted);text-align:center}
+.rhead{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1fr);gap:8px;margin-bottom:2px}
+.rhead span{font-family:var(--ff-m);font-size:12.5px;color:var(--muted)}
+.eco{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;align-items:center}
+.eco span{padding:7px 14px;border-radius:99px;background:var(--tint);font-size:14.5px;white-space:nowrap}
+.eco b{font-family:var(--ff-m);font-weight:400;font-size:13px;color:var(--muted);margin-right:4px}
+
+.before{position:relative;margin-bottom:clamp(32px,4vw,48px)}
+.before .hand{position:absolute;font-size:clamp(15px,1.5vw,20px);background:var(--paper);padding:2px 8px;border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.bn1{left:4%;top:28%;transform:rotate(-4deg)}
+.bn2{right:2%;top:44%;transform:rotate(3deg);text-align:right}
+.ctaline{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+/* research */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stat{background:var(--card);border-radius:16px;padding:22px;box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px;align-content:start}
+.stat strong{font-family:var(--ff-d);font-weight:800;font-size:clamp(40px,4.4vw,58px);letter-spacing:-.04em;line-height:1;color:var(--blue)}
+.stat p{font-size:15px;color:var(--ink-2)}
+.stat .so{font-size:15px;font-weight:600;color:var(--ink);padding-top:10px;border-top:1px dashed var(--line-2)}
+.stat .so::before{content:"→ ";color:var(--blue)}
+.stat .src{font-family:var(--ff-m);font-size:12px;color:var(--muted)}
+.honest{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:15px;color:var(--ink-2);max-width:80ch}
+.honest .hand{font-size:20px;flex:none;transform:rotate(-3deg)}
+
+/* reframe band */
+.flows{display:grid;gap:18px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow .lbl{font-family:var(--ff-m);font-size:13px;color:var(--b-muted);width:150px}
+.flow span.p{padding:9px 18px;border-radius:99px;border:1px solid var(--b-line);font-weight:600;white-space:nowrap}
+.flow.on span.p{background:#fff;color:var(--band);border-color:#fff}
+.flow i{font-style:normal;color:var(--b-muted)}
+.jt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.jt div{border-radius:16px;padding:22px;background:var(--b-card);box-shadow:inset 0 0 0 1px var(--b-line)}
+.jt b{font-family:var(--ff-m);font-weight:400;font-size:13px;color:var(--b-muted)}
+.jt p{font:700 clamp(22px,2.4vw,30px)/1.15 var(--ff-d);letter-spacing:-.02em;margin-top:8px}
+.jt .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+
+/* opportunities */
+.opps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1.5px solid var(--ink)}
+.opp{padding:18px 16px 18px 0;border-right:1px solid var(--line)}
+.opp+.opp{padding-left:16px}
+.opp:last-child{border-right:0}
+.opp h3{font-size:20px}
+.opp .q{font-size:14.5px;color:var(--muted);margin:4px 0 12px}
+.opp .to{display:inline-block;font-size:13.5px;font-weight:600;padding:4px 10px;border-radius:8px;background:var(--blue-soft);color:var(--blue)}
+.pri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.pri>div{border-radius:14px;padding:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.pri>div.p0{box-shadow:inset 0 0 0 2px var(--blue)}
+.pri b{font:800 26px var(--ff-d)}
+.pri ul{margin:8px 0 0;padding-left:18px;font-size:15px;color:var(--ink-2)}
+
+/* object model */
+.om{display:grid;grid-template-columns:minmax(0,.7fr) 40px minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:center}
+.om .email{background:var(--ink);color:var(--paper);border-radius:16px;padding:22px}
+.om .email b{font:700 24px var(--ff-d)}
+.om .fan{height:100%;min-height:200px}
+.om .fan path{fill:none;stroke:var(--line-2);stroke-width:2}
+.objs{display:grid;gap:10px}
+.o{border-radius:14px;padding:12px 16px;display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:center}
+.o b{font:700 20px var(--ff-d)}
+.o span{font-size:14px;color:var(--ink-2)}
+.o.t{background:var(--blue-soft)}.o.t b{color:var(--blue)}
+.o.w{background:var(--amber-soft)}.o.w b{color:var(--amber)}
+.o.r{background:var(--red-soft)}.o.r b{color:var(--red)}
+.rules{display:grid;gap:14px}
+.rules div{font:700 19px var(--ff-d);letter-spacing:-.01em}
+.rules span{display:block;font:400 14px var(--ff-b);color:var(--muted);letter-spacing:0}
+.dps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px}
+.dp{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px;padding:16px;border-radius:14px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.dp .d{width:42px;height:42px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 15px var(--ff-d)}
+:root[data-theme="dark"] .dp .d{color:#0B1B3A}
+.dp h3{font-size:17px}
+.dp p{font-size:14.5px;color:var(--muted);margin-top:4px}
+
+/* compare slider */
+.cmp{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12),0 14px 40px -16px rgba(16,24,40,.35);background:#fff;--p:50%}
+.cmp img{width:100%}
+.cmp .top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.cmp .handle{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:var(--mark);pointer-events:none}
+.cmp .handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:var(--mark);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.cmp .lab{position:absolute;top:12px;font-family:var(--ff-m);font-size:12.5px;padding:4px 10px;border-radius:99px;background:rgba(22,25,31,.85);color:#fff;pointer-events:none}
+.cmp .l{left:12px}.cmp .r{right:12px}
+.n{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--mark);color:#fff;font:600 13px/26px var(--ff-b);text-align:center;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.iss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 24px;margin-top:22px;counter-reset:i}
+.iss li{list-style:none;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15px;counter-increment:i}
+.iss li::before{content:counter(i);width:26px;height:26px;border-radius:50%;background:var(--mark);color:#fff;font:600 13px/26px var(--ff-b);text-align:center}
+.iss b{display:block}
+.iss span{color:var(--muted);font-size:14px}
+.iss{padding:0}
+.fixes{width:100%;border-collapse:collapse;font-size:15px;margin-top:20px}
+.fixes th{text-align:left;font:400 12.5px var(--ff-m);color:var(--muted);padding:0 14px 10px 0;border-bottom:1.5px solid var(--ink)}
+.fixes td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.fixes td:first-child{font-weight:600;white-space:nowrap}
+.fixes .was{color:var(--red)}.fixes .now{color:var(--green)}
+.scroll{overflow-x:auto}
+
+/* screen viewer */
+.viewer{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tabs button{border:0;cursor:pointer;border-radius:99px;padding:8px 14px;font-size:14.5px;font-weight:500;background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2);min-height:40px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper);box-shadow:none}
+.hs{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--mark);color:#fff;font:600 13px var(--ff-b);border:2px solid #fff;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.35);padding:0}
+.hs[aria-pressed="true"]{background:var(--ink);transform:scale(1.15)}
+.hbox{position:absolute;border:2px solid var(--mark);border-radius:6px;pointer-events:none;opacity:0;transition:opacity .2s}
+.hbox.on{opacity:1}
+.notes{display:grid;gap:8px}
+.note{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:12px;border-radius:12px;cursor:pointer;border:0;background:transparent;text-align:left;width:100%}
+.note .k{width:28px;height:28px;border-radius:50%;background:var(--mark);color:#fff;display:grid;place-items:center;font:600 13px var(--ff-b)}
+.note b{display:block;font-size:15.5px}
+.note span{font-size:14.5px;color:var(--muted)}
+.note em{font-style:normal;font-family:var(--ff-m);font-size:12px;color:var(--blue);margin-left:6px}
+.note[aria-pressed="true"]{background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2)}
+.vstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
+.vstats div{border-top:1.5px solid var(--ink);padding-top:12px}
+.vstats b{display:block;font:800 clamp(30px,3vw,42px)/1 var(--ff-d);letter-spacing:-.03em}
+.vstats span{font-size:14px;color:var(--muted)}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.gal figcaption{font-size:14px;margin-top:8px;color:var(--ink-2)}
+.gal figcaption b{display:block}
+
+/* story stepper (growth.design style) */
+.story{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.stage{position:relative}
+.stage img{transition:opacity .25s}
+.chat{display:grid;gap:12px}
+.b{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 14px var(--ff-d)}
+.av.sm{background:var(--amber-soft);color:var(--amber)}
+.av.me{background:var(--blue-soft);color:var(--blue)}
+.bub{padding:12px 16px;border-radius:4px 16px 16px 16px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:15.5px}
+.bub small{display:block;font-family:var(--ff-m);font-size:12px;color:var(--muted);margin-bottom:2px}
+.b.me .bub{background:var(--blue-soft);box-shadow:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px;white-space:nowrap}
+.chip.task{background:var(--blue-soft);color:var(--blue)}.chip.risk{background:var(--red-soft);color:var(--red)}.chip.ok{background:var(--green-soft);color:var(--green)}.chip.wait{background:var(--amber-soft);color:var(--amber)}
+.ctrl{display:flex;align-items:center;gap:12px;margin-top:6px}
+.ctrl button{width:48px;height:48px;border-radius:50%;border:0;cursor:pointer;background:var(--ink);color:var(--paper);font-size:18px}
+.ctrl button:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:6px}
+.dots i{width:28px;height:4px;border-radius:2px;background:var(--line-2)}
+.dots i.on{background:var(--blue)}
+.ctrl .mono{margin-left:auto;white-space:nowrap}
+.rule{font:700 clamp(24px,3vw,36px)/1.15 var(--ff-d);letter-spacing:-.02em;margin-top:clamp(40px,5vw,64px);max-width:26ch}
+.rule u{text-decoration:none;color:var(--red)}
+.flowsg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+
+.sub2{font-size:clamp(22px,2.2vw,28px);margin:48px 0 18px}
+.laws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.law{background:var(--card);border-radius:16px;padding:18px;box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:10px;align-content:start}
+.law .lh{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center}
+.law .d{width:42px;height:42px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 15px var(--ff-d)}
+:root[data-theme="dark"] .law .d{color:#0B1B3A}
+.law h3{font-size:18px}
+.lawpill{display:inline-flex;gap:8px;align-items:baseline;justify-self:start;padding:5px 12px;border-radius:99px;background:var(--amber-soft);font-weight:600;font-size:15px}
+.lawpill b{font-family:var(--ff-m);font-weight:400;font-size:12px;color:var(--amber)}
+.law .def{font-size:14px;color:var(--muted);font-style:italic}
+.law .shot{aspect-ratio:2.1/1;box-shadow:inset 0 0 0 1px var(--line)}
+.law .shot img{width:100%;height:100%;object-fit:cover;object-position:0 0}
+.law .dec,.law .why{font-size:14.5px;color:var(--ink-2)}
+.law .dec b,.law .why b{display:block;font-family:var(--ff-m);font-weight:400;font-size:12px;color:var(--blue)}
+.law .why b{color:var(--green)}
+.ftabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ftabs button{border:0;cursor:pointer;border-radius:12px;padding:10px 16px;text-align:left;background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2);min-height:48px}
+.ftabs button b{display:block;font-family:var(--ff-d);font-size:16px}
+.ftabs button small{font-size:13px;color:var(--muted)}
+.ftabs button[aria-selected="true"]{box-shadow:inset 0 0 0 2px var(--blue);background:var(--blue-soft)}
+/* limits */
+.lim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lim>div{border-radius:16px;padding:22px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
+.lim h3{font-size:20px;margin-bottom:10px}
+.lim ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;color:var(--ink-2)}
+.close h2{font-size:clamp(30px,3.6vw,48px)}
+.learn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.learn div{border-top:1px solid var(--b-line);padding-top:14px;font-size:15.5px;color:var(--b-muted)}
+.learn b{display:block;color:#fff;font-family:var(--ff-d);font-size:18px;margin-bottom:4px}
+.end{font:800 clamp(28px,3.8vw,50px)/1.08 var(--ff-d);letter-spacing:-.03em;margin-top:clamp(40px,5vw,64px);max-width:22ch}
+footer{padding:26px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media (max-width:980px){.laws{grid-template-columns:repeat(2,minmax(0,1fr))}.opps{grid-template-columns:repeat(3,minmax(0,1fr))}.opp:nth-child(3){border-right:0}.opp:nth-child(4){padding-left:0}.dps{grid-template-columns:repeat(2,minmax(0,1fr))}.gal,.flowsg{grid-template-columns:repeat(2,minmax(0,1fr))}.iss{grid-template-columns:repeat(2,minmax(0,1fr))}.om{grid-template-columns:minmax(0,1fr)}.om .fan{display:none}}
+@media (max-width:860px){.hero,.op,.viewer,.story{grid-template-columns:minmax(0,1fr)}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum>div:nth-child(2){border-right:0}.sum>div:nth-child(-n+2){border-bottom:1px solid var(--line)}.stats,.jt,.lim,.learn,.pri{grid-template-columns:minmax(0,1fr)}.now{display:none}.bar .wrap{justify-content:space-between}.heroshot{margin-top:28px}}
+@media (max-width:640px){.laws{grid-template-columns:minmax(0,1fr)}.row,.rhead{grid-template-columns:minmax(0,1fr)}.row i{display:none}.rhead{display:none}.row>div{height:auto}.row{gap:4px;padding-bottom:10px;border-bottom:1px solid var(--line)}.opps{grid-template-columns:minmax(0,1fr)}.opp,.opp+.opp{padding:14px 0;border-right:0;border-bottom:1px solid var(--line)}.dps,.iss,.vstats{grid-template-columns:minmax(0,1fr)}.vstats{grid-template-columns:repeat(2,minmax(0,1fr))}.sum{grid-template-columns:minmax(0,1fr)}.sum>div{border-right:0;border-bottom:1px solid var(--line)}.brand span,.brand .full{display:none}.brand .ini{display:inline}.bar .wrap{gap:8px}.pill{padding:6px 10px}.flow .lbl{width:100%}.heroshot .n1,.heroshot .n2,.heroshot svg.arw,.before .hand{display:none}.n,.hs{transform:scale(.8)}.picker{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<script>try{if(localStorage.getItem("sci-read-mode")!=="full")document.documentElement.classList.add("short")}catch(e){document.documentElement.classList.add("short")}</script>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><b class="full">Kanishka Saxena</b><b class="ini">KS</b> <span>/ Sales Command Inbox</span></a>
+    <p class="now" id="now"><b>00</b>Overview</p>
+    <div class="seg" role="group" aria-label="Reading mode"><button type="button" data-mode="short" aria-pressed="true">Short</button><button type="button" data-mode="full" aria-pressed="false">Full</button></div>
+    <button class="pill" id="chBtn" type="button">Chapters</button>
+    <button class="pill" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+  </div>
+  <div class="progress" id="prog"></div>
+</header>
+
+<dialog id="chDlg" aria-label="Chapters"><div class="sheet"><button class="x" type="button" data-close>Close ✕</button><h2 style="font-size:20px;margin-bottom:10px">Chapters</h2>
+  <a href="#top" data-close><span>00</span><span>Overview</span></a>
+  <a href="#c01" data-close><span>01</span><span>The challenge</span></a>
+  <a href="#c02" data-close><span>02</span><span>Research</span></a>
+  <a href="#c03" data-close><span>03</span><span>The reframe</span></a>
+  <a href="#c04" data-close><span>04</span><span>Opportunities</span></a>
+  <a href="#c05" data-close><span>05</span><span>Decisions</span></a>
+  <a href="#c06" data-close><span>06</span><span>Iteration</span></a>
+  <a href="#c07" data-close><span>07</span><span>The solution</span></a>
+  <a href="#c08" data-close><span>08</span><span>Two task flows</span></a>
+  <a href="#c09" data-close><span>09</span><span>Limits & reflection</span></a>
+</div></dialog>
+<dialog id="lbDlg" aria-label="Enlarged image"><div class="lb"><button class="x" type="button" data-close>Close ✕</button><img id="lbImg" alt=""><p id="lbCap"></p></div></dialog>
+
+<main>
+<!-- HERO -->
+<section id="top" data-ch="00" data-name="Overview">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="tag">Product design · speculative Gmail redesign</span>
+        <h1>An inbox that knows what you <u>owe</u> today.</h1>
+        <p class="lede">I redesigned the Gmail desktop inbox for a chocolate-business sales manager, so it answers two questions first: what must I close, and what could go wrong.</p>
+        <div class="cta"><a class="btn primary" href="https://sales-command-inbox-prototype.vercel.app/" target="_blank" rel="noopener">Try the live prototype ↗</a><a class="btn ghost" href="#c01">Read the case study</a></div>
+        <div class="picker" role="group" aria-label="Choose how much to read">
+          <button type="button" data-mode="short" aria-pressed="true"><b>Short read · 4 min</b><small>Story, key decisions, prototype</small></button>
+          <button type="button" data-mode="full" aria-pressed="false"><b>Full case study · 9 min</b><small>Every artefact, table and flow</small></button>
+        </div>
+      </div>
+      <figure class="heroshot">
+        <span class="hand n1">what's due today</span>
+        <span class="hand n2">what could go wrong</span>
+        <svg class="arw" style="left:14%;top:-4%;width:10%;height:24%" viewBox="0 0 40 80" aria-hidden="true"><path d="M8 2 C 2 30, 12 58, 30 74 M22 72 l9 3 l-1 -9"/></svg>
+        <svg class="arw" style="right:20%;top:-4%;width:10%;height:24%" viewBox="0 0 40 80" aria-hidden="true"><path d="M34 2 C 38 30, 28 58, 12 74 M20 72 l-9 3 l1 -9"/></svg>
+        <div class="shot zoom" data-cap="Final hi-fi inbox: overview counts, Close Today and At Risk side by side."><img src="img/s01_inbox.jpg" width="1600" height="1000" alt="Final Sales Command Inbox with overview counts, Close Today and At Risk side by side" fetchpriority="high"></div>
+      </figure>
+    </div>
+    <div class="sum">
+      <div><b>The problem</b><p>Quotes, orders, couriers and suppliers share one inbox. Deadlines and risks hide inside threads.</p></div>
+      <div><b>What I designed</b><p>A commitment-first Gmail: tasks, waits and risks traced to their source email, plus a working prototype.</p></div>
+      <div><b>My role</b><p>Solo, independent concept. Research, IA, lo-fi, design system, coded prototype.</p></div>
+      <div><b>Status</b><p>Secondary research only. Not user-tested yet; no results claimed.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 01 -->
+<section class="ch" id="c01" data-ch="01" data-name="The challenge">
+  <div class="wrap">
+    <div class="op"><div><span class="mono">01 · The challenge</span><h2>Every email hides a question the manager answers alone.</h2></div><p class="lede">The brief: reimagine Gmail for a sales manager selling chocolates in Bandra, Mumbai.</p></div>
+    <figure class="before">
+      <div class="shot zoom" data-cap="Gmail today: the inbox is sorted by arrival time. Nothing says what is due or what is at risk."><img src="img/gmail_before.jpg" width="1600" height="760" alt="The current Gmail desktop inbox: a list of emails sorted by date with Primary, Promotions, Social and Updates tabs" loading="lazy"></div>
+      <span class="hand bn1">905 unread… but what's due?</span>
+      <span class="hand bn2">sorted by time,<br>not by what matters</span>
+      <figcaption class="cap">Before: today's Gmail inbox. It organises messages by arrival and category; deadlines, owners and risks stay inside each thread.</figcaption>
+    </figure>
+    <div class="rhead"><span>What arrives</span><span></span><span>What they must work out</span><span></span><span>Cost if missed</span></div>
+    <div class="rows">
+      <div class="row"><div class="mail">“Send the quote by 11.”</div><i>→</i><div>What's my action, and by when?</div><i>→</i><div class="cost">Missed customer commitment</div></div>
+      <div class="row"><div class="mail">“Shipment is delayed.”</div><i>→</i><div>Which order and customer?</div><i>→</i><div class="cost">Broken delivery promise</div></div>
+      <div class="row"><div class="mail">“Stock arrives next week.”</div><i>→</i><div>Real shortage, or a maybe?</div><i>→</i><div class="cost">Order confirmed without stock</div></div>
+    </div>
+    <div class="eco" aria-label="Who emails the sales manager">
+      <b>Who writes in</b><span>Corporate buyers</span><span>Cafés & retailers</span><span>Customers</span><span>Suppliers</span><span>Logistics partners</span><span>Production team</span>
+    </div>
+    <p class="cap" data-x>Stakeholders are a proto-persona built from the brief, used to create the prototype's data. Corporate buyers send bulk quotes and approvals; cafés send replenishment orders and invoices; customers send complaints; suppliers send stock ETAs; couriers send dispatch changes; Production reports stock counts.</p>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="ch tint" id="c02" data-ch="02" data-name="Research">
+  <div class="wrap">
+    <div class="op"><div><span class="mono">02 · Research</span><h2>Each finding became one design move.</h2></div><p class="lede">Published research, not interviews. Context for decisions, not proof about this user.</p></div>
+    <div class="stats">
+      <div class="stat"><strong>40</strong><p>workers tracked for 12 days: more email time went with lower productivity and higher stress.</p><div class="so">Answer the day before any email is opened</div><span class="src">Mark et al., CHI 2016</span></div>
+      <div class="stat"><strong>To-do</strong><p>Using email as a task list was linked to better email management and less load on memory.</p><div class="so">Turn commitments into visible tasks</div><span class="src">Letmathe & Noll, Omega 2024</span></div>
+      <div class="stat"><strong>27%</strong><p>of productive time goes to selling in India; the rest is non-selling work.</p><div class="so">One clear next action per task</div><span class="src">Salesforce India, 2024</span></div>
+      <div class="stat" data-x><strong>13.1%</strong><p>yearly growth in Indian chocolate confectionery, 2019–23; boxed assortments 13.8%.</p><div class="so">Gifting orders with hard event dates anchor the data</div><span class="src">AAFC / Euromonitor, 2024</span></div>
+      <div class="stat" data-x><strong>12–20°C</strong><p>recommended storage for chocolate: stable, cool and dry.</p><div class="so">A delay is a business risk, not just a new date</div><span class="src">Callebaut FAQ</span></div>
+      <div class="stat" data-x><strong>Gmail</strong><p>already has labels, filters, stars, snooze, Gemini summaries and AI Inbox (beta) to-dos.</p><div class="so">Don't compete on summaries: add context, dependencies, risk states</div><span class="src">Google Gmail Help & Workspace, 2026</span></div>
+    </div>
+    <div class="honest"><span class="hand">honest note</span><span>No interviews with a real sales manager. The persona and workflows are scenario assumptions.</span></div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="ch band" id="c03" data-ch="03" data-name="The reframe">
+  <div class="wrap">
+    <div class="op"><div><span class="mono">03 · The reframe</span><h2>Stop organising messages. Start managing commitments.</h2></div><p class="lede">The problem isn't finding important emails. It's keeping track of what they commit us to.</p></div>
+    <div class="flows">
+      <div class="flow"><span class="lbl">Message-first</span><span class="p">Read</span><i>→</i><span class="p">Reply</span><i>→</i><span class="p">Archive</span></div>
+      <div class="flow on"><span class="lbl">Commitment-first</span><span class="p">Understand</span><i>→</i><span class="p">Prioritise</span><i>→</i><span class="p">Act</span><i>→</i><span class="p">Track</span></div>
+    </div>
+    <div class="jt">
+      <div><b><span class="dot" style="background:#8AB4F8"></span>JTBD 01 · Close today</b><p>What must I complete today?</p></div>
+      <div><b><span class="dot" style="background:#F28B82"></span>JTBD 02 · Prevent risk</b><p>What could go wrong before a customer feels it?</p></div>
+    </div>
+    <p class="lede" data-x style="margin-top:24px">Problem statement: sales managers handling orders, quotations, payments and supplier coordination through email struggle to keep visibility over daily commitments and emerging risks. The two jobs get equal space because they fail differently: a missed task shows once it's late; a missed risk stays invisible until a customer is let down.</p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="ch" id="c04" data-ch="04" data-name="Opportunities">
+  <div class="wrap">
+    <div class="op"><div><span class="mono">04 · Opportunities</span><h2>Five opportunities, one small MVP.</h2></div><p class="lede">I kept the MVP to the two jobs, not a CRM inside Gmail.</p></div>
+    <div class="opps">
+      <div class="opp"><h3>Orient</h3><p class="q">What's happening today?</p><span class="to">Daily overview</span></div>
+      <div class="opp"><h3>Extract</h3><p class="q">What needs my action?</p><span class="to">Close Today</span></div>
+      <div class="opp"><h3>Detect</h3><p class="q">What could go wrong?</p><span class="to">At Risk</span></div>
+      <div class="opp"><h3>Connect</h3><p class="q">What does it relate to?</p><span class="to">Order context</span></div>
+      <div class="opp"><h3>Act & verify</h3><p class="q">What should I do next?</p><span class="to">Task + risk states</span></div>
+    </div>
+    <div class="pri" data-x>
+      <div class="p0"><b style="color:var(--blue)">P0</b> · prove in the prototype<ul><li>Daily overview</li><li>Close Today with deadline types</li><li>At Risk with evidence</li><li>Complete a task without resolving its risk</li></ul></div>
+      <div><b>P1</b> · next<ul><li>Order context, Waiting view</li><li>Edit or dismiss AI insights</li><li>Collapse and search (built as extras)</li></ul></div>
+      <div><b style="color:var(--muted)">P2</b> · needs other systems<ul><li>Live inventory</li><li>Delivery and payment integrations</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="ch tint" id="c05" data-ch="05" data-name="Decisions">
+  <div class="wrap">
+    <div class="op"><div><span class="mono">05 · Decisions</span><h2>First, decide what a message, a task and a risk are.</h2></div><p class="lede">One SwiftShip delay email creates all three, each with its own life.</p></div>
+    <div class="om">
+      <div class="email"><b>Email</b><div style="font-size:14px;opacity:.8;margin-top:4px">Evidence. Read or unread, nothing more.</div></div>
+      <svg class="fan" viewBox="0 0 40 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100 C 20 100, 20 30, 40 30 M0 100 L40 100 M0 100 C 20 100, 20 170, 40 170"/></svg>
+      <div class="objs">
+        <div class="o t"><b>Task</b><span>You own it · Open → Done, only when you say so</span></div>
+        <div class="o w"><b>Waiting</b><span>Someone else owns it · not counted as yours</span></div>
+        <div class="o r"><b>Risk</b><span>Potential → Confirmed → Monitoring → Resolved by an outcome</span></div>
+      </div>
+      <div class="rules">
+        <div>Read ≠ complete<span>Replying never completes a task.</span></div>
+        <div>Complete ≠ resolve<span>Closing a task never resolves its risk.</span></div>
+        <div>Suggested ≠ stated<span>AI guesses are labelled as guesses.</span></div>
+      </div>
+    </div>
+    <h3 class="sub2">Six principles, each grounded in a Law of UX</h3>
+    <div class="laws">
+      <article class="law">
+        <div class="lh"><span class="d">D1</span><h3>Action over unread count</h3></div>
+        <span class="lawpill"><b>Law of UX</b>Hick’s Law</span>
+        <p class="def" data-x>The time it takes to decide grows with the number and complexity of choices.</p>
+        <div class="shot zoom" data-cap="D1 · Hick’s Law: The To Close card names one next task; Close Today lists only the 5 tasks you own, by deadline."><img src="img/law_d1.jpg" alt="Action over unread count: example in the prototype" loading="lazy"></div>
+        <p class="dec"><b>Decision</b>The To Close card names one next task; Close Today lists only the 5 tasks you own, by deadline.</p>
+        <p class="why" data-x><b>Why it holds</b>Instead of choosing among hundreds of unread emails, the manager chooses among 5, with the first already named.</p>
+      </article>
+      <article class="law">
+        <div class="lh"><span class="d">D2</span><h3>Task ≠ risk</h3></div>
+        <span class="lawpill"><b>Law of UX</b>Law of Common Region</span>
+        <p class="def" data-x>Elements inside a clearly bounded area are perceived as one group.</p>
+        <div class="shot zoom" data-cap="D2 · Law of Common Region: Close Today and At Risk sit in separate bounded sections, so ticking a task leaves the risk visibly open."><img src="img/law_d2.jpg" alt="Task ≠ risk: example in the prototype" loading="lazy"></div>
+        <p class="dec"><b>Decision</b>Close Today and At Risk sit in separate bounded sections, so ticking a task leaves the risk visibly open.</p>
+        <p class="why" data-x><b>Why it holds</b>Separate regions read as separate objects, so closing a task never looks like closing the risk.</p>
+      </article>
+      <article class="law">
+        <div class="lh"><span class="d">D3</span><h3>Explicit vs suggested</h3></div>
+        <span class="lawpill"><b>Law of UX</b>Law of Similarity</span>
+        <p class="def" data-x>Elements that look alike are perceived as the same kind of thing.</p>
+        <div class="shot zoom" data-cap="D3 · Law of Similarity: Sender deadlines: solid chip with a clock, “Due 11:00 AM”. AI reminders: dashed chip with a sparkle, “Suggested 2:00 PM”."><img src="img/law_d3.jpg" alt="Explicit vs suggested: example in the prototype" loading="lazy"></div>
+        <p class="dec"><b>Decision</b>Sender deadlines: solid chip with a clock, “Due 11:00 AM”. AI reminders: dashed chip with a sparkle, “Suggested 2:00 PM”.</p>
+        <p class="why" data-x><b>Why it holds</b>If both looked alike, a guess would read as a customer promise. Different form keeps them apart.</p>
+      </article>
+      <article class="law">
+        <div class="lh"><span class="d">D4</span><h3>Evidence beside insight</h3></div>
+        <span class="lawpill"><b>Law of UX</b>Law of Proximity</span>
+        <p class="def" data-x>Objects placed near each other are perceived as related.</p>
+        <div class="shot zoom" data-cap="D4 · Law of Proximity: The sentence that created the task, with sender and time, sits right under the deadline."><img src="img/law_d4.jpg" alt="Evidence beside insight: example in the prototype" loading="lazy"></div>
+        <p class="dec"><b>Decision</b>The sentence that created the task, with sender and time, sits right under the deadline.</p>
+        <p class="why" data-x><b>Why it holds</b>The source sits next to the claim, so an AI extraction can be checked at a glance.</p>
+      </article>
+      <article class="law">
+        <div class="lh"><span class="d">D5</span><h3>Dependencies visible</h3></div>
+        <span class="lawpill"><b>Law of UX</b>Zeigarnik Effect</span>
+        <p class="def" data-x>People remember unfinished tasks better than finished ones: open loops stay on the mind.</p>
+        <div class="shot zoom" data-cap="D5 · Zeigarnik Effect: Waiting on Others lists every open loop: who owns it, when you asked, time waiting, the next nudge."><img src="img/law_d5.jpg" alt="Dependencies visible: example in the prototype" loading="lazy"></div>
+        <p class="dec"><b>Decision</b>Waiting on Others lists every open loop: who owns it, when you asked, time waiting, the next nudge.</p>
+        <p class="why" data-x><b>Why it holds</b>Chases kept in memory keep nagging. Written down with a nudge time, they leave the manager’s head.</p>
+      </article>
+      <article class="law">
+        <div class="lh"><span class="d">D6</span><h3>Gmail stays familiar</h3></div>
+        <span class="lawpill"><b>Law of UX</b>Jakob’s Law</span>
+        <p class="def" data-x>Users spend most of their time on other products, so they expect yours to work the same way.</p>
+        <div class="shot zoom" data-cap="D6 · Jakob’s Law: Gmail’s navigation, compact rows and side drawer stay; Sales views sit above the usual Mail labels."><img src="img/law_d6.jpg" alt="Gmail stays familiar: example in the prototype" loading="lazy"></div>
+        <p class="dec"><b>Decision</b>Gmail’s navigation, compact rows and side drawer stay; Sales views sit above the usual Mail labels.</p>
+        <p class="why" data-x><b>Why it holds</b>The manager already lives in Gmail, so new value arrives without relearning the tool.</p>
+      </article>
+    </div>
+    <p class="cap">Laws from lawsofux.com (Jon Yablonski). They explain why each decision should work; they are not test results.</p>
+  </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="ch" id="c06" data-ch="06" data-name="Iteration">
+  <div class="wrap">
+    <div class="op"><div><span class="mono">06 · Iteration</span><h2>The first wireframe looked right. Its logic was wrong.</h2></div><p class="lede">I audited my own lo-fi. Drag to compare v1 with the final screen.</p></div>
+    <div class="cmp" id="cmp">
+      <img src="img/s01_inbox.jpg" width="1600" height="1000" alt="Final hi-fi inbox" loading="lazy">
+      <div class="top"><img src="img/lofi_01.jpg" width="1600" height="1000" alt="Lo-fi v1 wireframe with six numbered problems" loading="lazy"><div id="lofiMarks"></div></div>
+      <div class="handle"></div>
+      <span class="lab l">Lo-fi v1</span><span class="lab r">Final hi-fi</span>
+      <input type="range" min="0" max="100" value="55" aria-label="Compare lo-fi v1 and final design">
+    </div>
+    <ol class="iss">
+      <li><div><b>Quote linked to a shipment</b><span>A quote can't ship.</span></div></li>
+      <li><div><b>Task duplicated the risk</b><span>Created before any new ETA existed.</span></div></li>
+      <li><div><b>Wrong weekday</b><span>20 Nov 2026 is a Friday, not Thursday.</span></div></li>
+      <li><div><b>Guess shown as stated</b><span>“Due today” looked like the sender's words.</span></div></li>
+      <li><div><b>At Risk below the fold</b><span>Only one job visible on arrival.</span></div></li>
+      <li><div><b>Drawer open by default</b><span>Detail covered the overview.</span></div></li>
+    </ol>
+    <div class="honest"><span class="hand">the lesson</span><span>Most errors were data errors, so I started writing the sample dataset as carefully as the screens.</span></div>
+    <div class="scroll" data-x>
+      <table class="fixes">
+        <thead><tr><th>Area</th><th>Lo-fi v1</th><th>V2, carried into hi-fi</th></tr></thead>
+        <tbody>
+          <tr><td>Order lifecycle</td><td class="was">Quote linked to a shipment</td><td class="now">Quote → order → shipment; stage on every record</td></tr>
+          <tr><td>Dates</td><td class="was">Wrong weekdays, vague “today”</td><td class="now">Every date checked against Nov 2026</td></tr>
+          <tr><td>Deadlines</td><td class="was">Inferred deadline looked explicit</td><td class="now">Explicit and Suggested chips, different icon and wording</td></tr>
+          <tr><td>Task ↔ risk</td><td class="was">Task created before its trigger</td><td class="now">Tasks created by events; completing one never resolves the risk</td></tr>
+          <tr><td>Layout</td><td class="was">At Risk under Close Today</td><td class="now">Both jobs side by side, first viewport</td></tr>
+          <tr><td>Drawer</td><td class="was">Open on load</td><td class="now">Opens on selection; row stays highlighted</td></tr>
+          <tr><td>Risk cards</td><td class="was">One generic alert</td><td class="now">Severity and certainty shown separately</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="ch tint" id="c07" data-ch="07" data-name="The solution">
+  <div class="wrap">
+    <div class="op"><div><span class="mono">07 · The solution</span><h2>Explore the screens. Tap a number.</h2></div><p class="lede">Each marker is one decision, tagged with its principle.</p></div>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="viewer">
+      <div class="shot" id="vshot"><img id="vimg" src="img/s01_inbox.jpg" width="1600" height="1000" alt="" loading="lazy"><div id="vmarks"></div></div>
+      <div class="notes" id="vnotes"></div>
+    </div>
+    <div class="vstats">
+      <div><b>57</b><span>Figma variables</span></div><div><b>11</b><span>text styles</span></div><div><b>9</b><span>component sets</span></div><div><b>42</b><span>icons</span></div>
+    </div>
+    <p class="cap">A Material 3-based system, so it reads as Gmail. The same tokens drive the coded prototype and Figma. Status is never colour alone: every chip has an icon and a label.</p>
+    <div data-x>
+      <div class="gal">
+        <figure><div class="shot zoom" data-cap="Today: tasks grouped by urgency, each deadline labelled explicit or AI-suggested."><img src="img/s08_today.jpg" width="1600" height="1000" alt="Today view" loading="lazy"></div><figcaption><b>Today</b>Grouped by urgency · D1 D3</figcaption></figure>
+        <figure><div class="shot zoom" data-cap="Waiting on Others: owner, last contact, time waiting and the next nudge."><img src="img/s10_waiting.jpg" width="1600" height="1000" alt="Waiting on Others" loading="lazy"></div><figcaption><b>Waiting on Others</b>Not counted as your tasks · D5</figcaption></figure>
+        <figure><div class="shot zoom" data-cap="Completed: history kept, and 'Linked risk still open' where it is."><img src="img/s14_completed.jpg" width="1600" height="1000" alt="Completed" loading="lazy"></div><figcaption><b>Completed</b>“Linked risk still open” · D2</figcaption></figure>
+        <figure><div class="shot zoom" data-cap="Orders: each record with its stage, linked tasks and risks."><img src="img/s11_orders.jpg" width="1600" height="1000" alt="Orders filter" loading="lazy"></div><figcaption><b>Orders & search</b>Stage from the source email · D4</figcaption></figure>
+      </div>
+      <div class="gal" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+        <figure><div class="shot zoom" data-cap="Colour tokens"><img src="img/ds_colour.jpg" width="1560" height="678" alt="Colour tokens" loading="lazy"></div></figure>
+        <figure><div class="shot zoom" data-cap="Type scale"><img src="img/ds_type.jpg" width="1560" height="570" alt="Type scale" loading="lazy"></div></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="ch" id="c08" data-ch="08" data-name="Two task flows">
+  <div class="wrap">
+    <div class="op"><div><span class="mono">08 · Prototype walkthrough</span><h2>Two task flows, step by step.</h2></div><p class="lede">The everyday job, then the exception. Pick a flow and use the arrows or ← → keys.</p></div>
+    <div class="ftabs" role="tablist" id="ftabs">
+      <button type="button" role="tab" data-f="happy" aria-selected="true"><b>Happy path · send a quote</b><small>9:12 AM: Mira needs a revised quote by 11</small></button>
+      <button type="button" role="tab" data-f="recovery" aria-selected="false"><b>Recovery path · a late delivery</b><small>10:20 AM: the courier says Tuesday, not Monday</small></button>
+    </div>
+    <div class="story" id="story">
+      <div class="stage shot zoom" data-cap=""><img id="sImg" src="img/s12_before_swiftship.jpg" width="1600" height="1000" alt="" loading="lazy"><div id="sMarks"></div></div>
+      <div class="chat" aria-live="polite">
+        <div class="b"><span class="av sm">SM</span><div class="bub"><small>Sales manager</small><span id="sSm"></span></div></div>
+        <div class="b me"><span class="av me">KS</span><div class="bub"><small>Designer</small><span id="sMe"></span><div class="chips" id="sChips"></div></div></div>
+        <div class="ctrl"><button type="button" id="prev" aria-label="Previous step">←</button><button type="button" id="next" aria-label="Next step">→</button><div class="dots" id="dots"></div><span class="mono" id="sCount"></span></div>
+        <div class="ctaline"><a class="btn primary" href="https://sales-command-inbox-prototype.vercel.app/" target="_blank" rel="noopener">Try it live ↗</a><a class="btn ghost" href="https://www.figma.com/proto/mWUEAGYuPdXYOsNJEDsw7x/Assignent-kanishka-saxena---teamie-ai?node-id=14-34&amp;starting-point-node-id=14%3A34&amp;t=S502yJyyljuh9l6v-1" target="_blank" rel="noopener">Figma file ↗</a></div>
+      </div>
+    </div>
+    <p class="rule" id="rule"></p>
+    <div data-x>
+      <div class="flowsg">
+        <figure><div class="shot zoom" data-cap="Main journey: three entry points, one rule."><img src="img/flowA.jpg" width="1800" height="1088" alt="Main journey flow" loading="lazy"></div><figcaption class="cap">Main journey</figcaption></figure>
+        <figure><div class="shot zoom" data-cap="Delivery-risk lifecycle: detect, confirm, inform, monitor and resolve."><img src="img/flowB.jpg" width="1800" height="517" alt="Delivery risk lifecycle" loading="lazy"></div><figcaption class="cap">Delivery-risk lifecycle</figcaption></figure>
+        <figure><div class="shot zoom" data-cap="Risk state machine, including stepping back and reopening."><img src="img/lifecycle.jpg" width="1482" height="1219" alt="Risk states" loading="lazy"></div><figcaption class="cap">Risk states</figcaption></figure>
+        <figure><div class="shot zoom" data-cap="Collapsible sections: independent, no auto-reopen, live counts."><img src="img/flowC.jpg" width="1367" height="1897" alt="Collapse behaviour flow" loading="lazy"></div><figcaption class="cap">Collapse behaviour</figcaption></figure>
+      </div>
+      <div class="viewer" style="margin-top:32px">
+        <div class="shot zoom" data-cap="The stock risk stays Potential until someone records Production's count."><img src="img/s17_stock_prompt_b.jpg" width="1600" height="1000" alt="Record stock count" loading="lazy"></div>
+        <div><h3 style="font-size:22px">Unknowns stay unknown</h3><p class="cap" style="font-size:15.5px;color:var(--ink-2)">Email can't see inventory. The supplier-stock risk stays “Potential” until the manager records what Production reported: enough stock resolves it, not enough confirms it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="ch tint" id="c09" data-ch="09" data-name="Limits & reflection">
+  <div class="wrap">
+    <div class="op"><div><span class="mono">09 · Limits</span><h2>What it knows, and what it only assumes.</h2></div><p class="lede">No usability results yet, and no productivity claims.</p></div>
+    <div class="lim">
+      <div><h3>Limits</h3><ul><li>Hypothetical user; no primary interviews</li><li>Sample data, not live Gmail</li><li>Email can't confirm stock, payment or delivery</li><li>AI will misclassify some messages</li></ul></div>
+      <div><h3>Next</h3><ul><li>Interview 3–5 sales managers</li><li>Test extraction on real threads</li><li>Usability tasks: find the urgent task, explain a risk, find the source</li><li>Check people can tell confirmed from predicted</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="ch band close">
+  <div class="wrap">
+    <span class="mono">Reflection</span>
+    <h2 style="margin-top:12px">What this project taught me</h2>
+    <div class="learn">
+      <div><b>Design for outcomes</b>Ask what each click changes in the real world. That split tasks from risks.</div>
+      <div><b>Trust is honesty</b>Say where a deadline came from, and leave unknowns unknown.</div>
+      <div><b>Respect the data's limits</b>Next time: interviews before lo-fi, and the dataset first.</div>
+    </div>
+    <p class="end">Organising messages shows what arrived. Managing commitments shows what you owe.</p>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Kanishka Saxena · M.Des UX Design, Symbiosis Institute of Design · 2026</span><span>Independent concept. Not affiliated with or endorsed by Google.</span></div></footer>
+
+<script>
+{
+const R = {"s01_inbox":[[348,191,1012,72],[348,287,494,32],[713.2,344,111.8,24],[681.9,506,143.1,24],[883,348,460,24],[883,594,460,24],[1087.9,902,204.1,20],[68,140,240,32],[332,8,703.7,48],[460,72,393.3,32]],"s02_task_drawer":[[1004,136,360,108],[1004,264,360,97],[1004,381,360,64],[1004,465,360,72],[984,771,400,113],[349,332,492,81]],"s03_risk_drawer":[[1004,136,360,24],[1004,204,360,24],[1004,544,360,78],[1004,772,360,50],[1004,1042,360,48],[1004,1134,360,72]],"s03_risk_drawer_b":[[1004,-275,360,24],[1004,-207,360,24],[1004,133,360,78],[1004,361,360,50],[1004,631,360,48],[1004,723,360,72]],"s12_before_swiftship":[[349,494,492,81]],"s13_dependent_task":[[349,494,492,81],[16,812,680,64],[348,191,1012,72]],"s15_collapsed":[[344,287,413.3,32],[349,332,492,52],[1012.5,293,116.5,20],[867,344,492,52]],"h1":[[349,332,492,81],[348,191,329.3,72]],"h2":[[1004,381,360,64],[1004,465,360,72],[349,332,492,81]],"h3":[[1004,240,360,102],[984,819,400,65]],"h4":[[848,380,520,520],null],"h5":[[16,828,244.5,48],[1004,240,360,102]],"h6":[[348,191,329.3,72],[16,828,369.2,48]],"h7":[[349,244,1010,81]]};
+const pct = (v, d) => (100 * v / d).toFixed(2) + '%';
+const root = document.documentElement;
+
+/* reading mode */
+const setMode = m => {
+  root.classList.toggle('short', m === 'short');
+  document.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === m)));
+  try { localStorage.setItem('sci-read-mode', m); } catch (e) {}
+};
+setMode(root.classList.contains('short') ? 'short' : 'full');
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+
+/* theme */
+const themeBtn = document.getElementById('theme');
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const syncTheme = () => { themeBtn.textContent = isDark() ? 'Light' : 'Dark'; };
+syncTheme();
+themeBtn.addEventListener('click', () => { const t = isDark() ? 'light' : 'dark'; root.dataset.theme = t; try { localStorage.setItem('kanishka-portfolio-theme', t); } catch (e) {} syncTheme(); });
+
+/* dialogs */
+const chDlg = document.getElementById('chDlg'), lbDlg = document.getElementById('lbDlg');
+document.getElementById('chBtn').addEventListener('click', () => chDlg.showModal());
+document.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => el.closest('dialog').close()));
+[chDlg, lbDlg].forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+document.addEventListener('click', e => {
+  const z = e.target.closest('.zoom');
+  if (!z || e.target.closest('button,input')) return;
+  const img = z.querySelector('img');
+  document.getElementById('lbImg').src = img.currentSrc || img.src;
+  document.getElementById('lbImg').alt = img.alt;
+  document.getElementById('lbCap').textContent = z.dataset.cap || img.alt;
+  lbDlg.showModal();
+});
+
+/* progress + current chapter */
+const prog = document.getElementById('prog'), now = document.getElementById('now');
+const secs = [...document.querySelectorAll('[data-ch]')];
+const onScroll = () => {
+  const h = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (h > 0 ? 100 * scrollY / h : 0) + '%';
+  let cur = secs[0];
+  secs.forEach(s => { if (s.getBoundingClientRect().top < 120) cur = s; });
+  now.innerHTML = '<b>' + cur.dataset.ch + '</b>' + cur.dataset.name;
+};
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* markers helper */
+const marks = (key, idx, opts = {}) => idx.map((ri, i) => {
+  const r = R[key][ri]; if (!r) return '';
+  const x = Math.max(0, r[0] - 3), y = Math.max(0, r[1] - 3), w = Math.min(1440 - x, r[2] + 6), h = Math.min(900 - y, r[3] + 6);
+  const nx = Math.min(Math.max(x, 18), 1422), ny = Math.min(Math.max(y, 18), 882);
+  const box = `<span class="hbox${opts.boxes ? ' on' : ''}" data-i="${i}" style="left:${pct(x,1440)};top:${pct(y,900)};width:${pct(w,1440)};height:${pct(h,900)}"></span>`;
+  const n = opts.buttons
+    ? `<button class="hs" type="button" data-i="${i}" aria-label="Decision ${i + 1}" style="left:${pct(nx,1440)};top:${pct(ny,900)}">${i + 1}</button>`
+    : `<span class="n" style="left:${pct(nx,1440)};top:${pct(ny,900)}">${i + 1}</span>`;
+  return box + n;
+}).join('');
+
+/* compare slider */
+const cmp = document.getElementById('cmp'), range = cmp.querySelector('input');
+const L = [[1044,806],[310,571],[274,855],[608,663],[260,737],[996,87]];
+document.getElementById('lofiMarks').innerHTML = L.map((p, i) => `<span class="n" style="left:${pct(p[0],1440)};top:${pct(p[1],900)}">${i + 1}</span>`).join('');
+const setP = () => cmp.style.setProperty('--p', range.value + '%');
+range.addEventListener('input', setP); setP();
+
+/* screen viewer */
+const V = [
+  { name: 'Inbox', img: 's01_inbox', key: 's01_inbox', idx: [0,1,2,3,4,7], notes: [
+    ['Semantic overview', 'To Close, At Risk, Waiting. Each card names what is next.', 'D1'],
+    ['Both jobs side by side', 'Close Today and At Risk share the first viewport.', 'D1'],
+    ['Explicit deadline', '“Due 11:00 AM”, with the sender’s sentence quoted.', 'D3'],
+    ['Suggested deadline', '“Suggested 2:00 PM”: a reminder, not a promise.', 'D3'],
+    ['Severity ≠ certainty', 'Confirmed delay vs potential stock shortage.', 'D2'],
+    ['Sales views in the nav', 'Above the usual Mail labels.', 'D6']] },
+  { name: 'Task drawer', img: 's02_task_drawer', key: 's02_task_drawer', idx: [5,0,2,3], notes: [
+    ['Selection stays visible', 'The list is never replaced by a detail page.', 'D6'],
+    ['Business context', 'Mira Corporate Gifting · Q-1043 · awaiting approval.', 'D5'],
+    ['Deadline with its source', 'Explicit, quoted from Ananya Rao’s email at 9:12 AM.', 'D3 D4'],
+    ['One next action', 'Remove almond dragées, add a note card, send by 11.', 'D1']] },
+  { name: 'Risk drawer', img: 's03_risk_drawer', key: 's03_risk_drawer', idx: [0,1,2], notes: [
+    ['Severity + certainty', 'High severity · Confirmed problem.', 'D2'],
+    ['Lifecycle stepper', 'Potential → Confirmed → Monitoring → Resolved.', 'D2'],
+    ['Timestamped evidence', 'The customer’s promise and the courier’s delay.', 'D4']] },
+  { name: 'Risk actions', img: 's03_risk_drawer_b', key: 's03_risk_drawer_b', idx: [3,4,5], notes: [
+    ['Related tasks & waits', 'Done, open and waiting items, with owners.', 'D5'],
+    ['Pending communication', 'Mira hasn’t been told yet — said plainly.', 'D2'],
+    ['Monitoring is locked', 'Unlocks only after Mira is informed.', 'D2']] },
+  { name: 'Collapsed', img: 's15_collapsed', key: 's15_collapsed', idx: [0,1,2,3], notes: [
+    ['Independent toggles', 'Each section collapses on its own.', 'D6'],
+    ['“Next up” preview', 'The most urgent task never hides.', 'D1'],
+    ['Severity breakdown', '1 High · 1 Medium stays visible.', 'D1'],
+    ['Top risk preview', 'Counts stay live; no auto-reopen.', 'D2']] }
+];
+const tabs = document.getElementById('tabs'), vimg = document.getElementById('vimg'), vmarks = document.getElementById('vmarks'), vnotes = document.getElementById('vnotes');
+tabs.innerHTML = V.map((v, i) => `<button type="button" role="tab" data-t="${i}" aria-selected="${i === 0}">${v.name}</button>`).join('');
+const pick = i => {
+  vmarks.querySelectorAll('.hbox').forEach(b => b.classList.toggle('on', b.dataset.i == i));
+  vmarks.querySelectorAll('.hs').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.i == i)));
+  vnotes.querySelectorAll('.note').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.i == i)));
+};
+const showTab = t => {
+  const v = V[t];
+  tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t == t)));
+  vimg.src = 'img/' + v.img + '.jpg'; vimg.alt = v.name + ' screen';
+  vmarks.innerHTML = marks(v.key, v.idx, { buttons: true });
+  vnotes.innerHTML = v.notes.map((n, i) => `<button class="note" type="button" data-i="${i}" aria-pressed="false"><span class="k">${i + 1}</span><span><b>${n[0]}<em>${n[2]}</em></b><span>${n[1]}</span></span></button>`).join('');
+  pick(0);
+};
+tabs.addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) showTab(+b.dataset.t); });
+vmarks.addEventListener('click', e => { const b = e.target.closest('.hs'); if (b) pick(b.dataset.i); });
+vnotes.addEventListener('click', e => { const b = e.target.closest('.note'); if (b) pick(b.dataset.i); });
+showTab(0);
+
+/* SwiftShip story */
+const FL = {
+  happy: { rule: 'In the happy path, completing the task really does end the work. <u style="color:var(--green)">One email, one task, done.</u>', steps: [
+    { img: 'h1_inbox', sm: 'Ananya needs the revised quote by 11. Where do I start?', me: 'It’s already first in Close Today, with “Due 11:00 AM” quoted from her email.', chips: [['task','Task · Due 11:00 AM, explicit']], key: 'h1', idx: [0,1] },
+    { img: 'h2_task', sm: 'What exactly did she ask for?', me: 'The drawer quotes her sentence and gives one next action: drop the almond dragées, add a note card, send by 11.', chips: [['task','Explicit · quoted from email']], key: 'h2', idx: [0,1,2] },
+    { img: 'h3_email', sm: 'Let me open her email.', me: 'Opening it marks it read, but the task stays open. Reading isn’t finishing.', chips: [['wait','Email · read'],['task','Task · In progress']], key: 'h3', idx: [0,1] },
+    { img: 'h4_reply', sm: 'I’ll reply with the new quote.', me: 'The reply is drafted with the thread quoted. Nothing goes out until you press Send.', chips: [['task','Draft · not sent']], key: 'h4', idx: [0] },
+    { img: 'h5_sent', sm: 'Sent. Is that it?', me: 'Sent, but the task is still In progress. You decide when it’s actually done.', chips: [['task','Task · In progress']], key: 'h5', idx: [0,1] },
+    { img: 'h6_done', sm: 'Yes, it’s done.', me: 'Tick it. To Close drops to 04 and the café order at 12:30 moves up. Undo is right there.', chips: [['ok','Task · Done'],['task','Next · 12:30 PM']], key: 'h6', idx: [0,1] },
+    { img: 'h7_completed', sm: 'Where can I check it later?', me: 'Completed keeps it, with its email history.', chips: [['ok','Done at 10:31 AM']], key: 'h7', idx: [0] } ] },
+  recovery: { rule: 'Completing a communication task <u>does not</u> resolve a business risk.', steps: [
+{ img: 's12_before_swiftship', sm: 'SwiftShip just emailed: the boxes for Mira arrive Tuesday, not Monday.', me: 'The inbox turns that email into a confirmed, high-severity risk, plus a task you own: confirm the new date with SwiftShip.', chips: [['risk','Risk · Confirmed'],['task','Task · Open']], key: 's12_before_swiftship', idx: [0] },
+  { img: 's13_dependent_task', sm: 'SwiftShip confirmed Tuesday. I’ll tick that task off.', me: 'Done. Ticking it creates the next commitment: tell Mira. One closed, one created, so To Close stays at 05. Undo is right there.', chips: [['ok','Task · Done'],['task','New task · Open'],['risk','Risk · still open']], key: 's13_dependent_task', idx: [0,1,2] },
+  { img: 's04_compose', sm: 'Can you just write the email to Mira?', me: 'I draft it, but nothing sends until you press Send. And sending won’t complete the task by itself.', chips: [['task','Draft · linked to task']] },
+  { img: 's05_sent_b', sm: 'Sent. Is the problem solved now?', me: 'Not yet. The snackbar asks you to mark the task complete. The delivery is still late.', chips: [['task','Task · awaiting you'],['risk','Risk · Confirmed']] },
+  { img: 's06_mira_informed_b', sm: 'Marked complete. What’s left?', me: 'To Close drops to 04, and only now can the risk move to Monitoring.', chips: [['ok','Task · Done'],['wait','Risk · Monitoring']] },
+  { img: 's07_monitoring_b', sm: 'When does the risk go away?', me: 'Only when something real happens: the boxes are delivered, or Mira accepts Tuesday. If the date slips again, it goes back to Confirmed.', chips: [['ok','Resolved by outcome']] }
+  ] }
+};
+let S = FL.happy.steps;
+let si = 0;
+const sImg = document.getElementById('sImg'), sMarks = document.getElementById('sMarks'), dots = document.getElementById('dots');
+
+const showStep = i => {
+  si = Math.max(0, Math.min(S.length - 1, i));
+  const s = S[si];
+  sImg.src = 'img/' + s.img + '.jpg'; sImg.alt = 'Prototype step ' + (si + 1);
+  sImg.parentElement.dataset.cap = s.me;
+  sMarks.innerHTML = s.key ? marks(s.key, s.idx, { boxes: true }) : '';
+  document.getElementById('sSm').textContent = s.sm;
+  document.getElementById('sMe').textContent = s.me;
+  document.getElementById('sChips').innerHTML = s.chips.map(c => `<span class="chip ${c[0]}">${c[1]}</span>`).join('');
+  dots.innerHTML = S.map((_, k) => '<i class="' + (k <= si ? 'on' : '') + '"></i>').join('');
+  document.getElementById('sCount').textContent = (si + 1) + ' / ' + S.length;
+  document.getElementById('prev').disabled = si === 0;
+  document.getElementById('next').disabled = si === S.length - 1;
+};
+document.getElementById('prev').addEventListener('click', () => showStep(si - 1));
+document.getElementById('next').addEventListener('click', () => showStep(si + 1));
+const story = document.getElementById('story');
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea') || document.querySelector('dialog[open]')) return;
+  const r = story.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
+  if (e.key === 'ArrowRight') showStep(si + 1);
+  if (e.key === 'ArrowLeft') showStep(si - 1);
+});
+const ftabs = document.getElementById('ftabs');
+const pickFlow = f => {
+  S = FL[f].steps;
+  document.getElementById('rule').innerHTML = FL[f].rule;
+  ftabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.f === f)));
+  showStep(0);
+};
+ftabs.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) pickFlow(b.dataset.f); });
+pickFlow('happy');
+}
+</script>
+</body>
+</html>
