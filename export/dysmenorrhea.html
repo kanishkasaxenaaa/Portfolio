@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Pause is a discreet, real-time support app for dysmenorrhea. A solo 8-week UX case study covering research, a one-tap Relief Mode, eye-tracking, SUS and think-aloud testing.">
+<meta property="og:title" content="Pause: Designing for Invisible Pain">
+<meta property="og:description" content="A solo 8-week UX case study: designing one-tap relief for dysmenorrhea, tested with eye-tracking, SUS and think-aloud sessions.">
+<meta property="og:type" content="article">
 <title>Pause: Designing for Invisible Pain</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
 <style>
@@ -2246,6 +2250,17 @@
     .beat-toggle-group { flex-direction: column; }
   }
 
+
+.fp-desc-tags span,.persona-section h4,.flow-step p,.sus-range-labels span{}
+.future-note{margin-top:28px;font-size:13px;color:rgba(255,255,255,.62);line-height:1.6;max-width:720px}
+.future-note strong{color:var(--petal)}
+@media (max-width:640px){
+  .fp-desc-tags span,.persona-section h4,.flow-step p,.sus-range-labels span{font-size:12px !important}
+  .sev,.ba-tag,.section-label,.feature-tag,.beat-toggle,.feature-phase,.color-hex,.glance-k,.vocab-sub,.issue-table th,.ev-eyebrow,.sus-marker-label,.finding-id,.tag,.render-tag,.hero-label,.scroll-hint,.tm-eyebrow,.story-progress-label,.gaze-caption,.rec-badge,.fp-label{font-size:12px !important}
+  .glance-cell h4,.glance-cell strong,.vocab-sub,[style*="font-size:11px"]:not(.screen-visual *):not(.fp-screen *),[style*="font-size:10px"]:not(.screen-visual *):not(.fp-screen *){font-size:12px !important}
+}
+.persona-avatar{width:76px;height:76px;flex:none;overflow:hidden;border:2px solid rgba(255,255,255,.25)}
+.persona-avatar img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -2272,11 +2287,11 @@
 <!-- HERO -->
 <section class="hero full-width" style="padding:0">
   <div class="hero-content">
-    <div class="hero-label">UX Design · Inclusive Health · SID M.Des Semester 2</div>
+    <div class="hero-label">UX Design · Inclusive Health</div>
     <h1 class="hero-title">Designing for<br><em>Invisible Pain</em></h1>
     <p class="hero-subtitle">A real-time support system for dysmenorrhea<br>in public spaces, built for every body.</p>
     <div class="hero-cta-group">
-      <a href="https://www.figma.com/proto/1bZvlh731s90BIhFPa15SC/Copy--22-11-Pause---Pause--A-Menstrual-Health-Support-App--Copy---Copy-?node-id=6005-13&starting-point-node-id=6005%3A13&t=AkrAK8LaG4DhwDu2-1" target="_blank" class="btn-primary">View Prototype ↗</a>
+      <a href="https://www.figma.com/proto/1bZvlh731s90BIhFPa15SC/Pause--A-Menstrual-Health-Support-App--Copy---Copy-?node-id=6069-1891&amp;p=f&amp;t=Ut5KYanhJkr4y6LS-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=6004%3A2&amp;starting-point-node-id=6069%3A1891&amp;show-proto-sidebar=1" target="_blank" class="btn-primary">View Prototype ↗</a>
       <a href="#liveprototype" class="btn-outline">Try it live</a>
       <a href="#solution" class="btn-outline">See the Solution</a>
     </div>
@@ -2292,11 +2307,11 @@
   <div class="glance-card">
     <div class="glance-cell">
       <div class="glance-k">The problem</div>
-      <p>Menstrual pain is common, yet <strong>79% of our respondents</strong> reported zero institutional support. The issue isn't the pain itself: it's the absence of support in places that demand uninterrupted productivity.</p>
+      <p>Menstrual pain is common, yet <strong>79% of my respondents</strong> reported zero institutional support. The issue isn't the pain itself: it's the absence of support in places that demand uninterrupted productivity.</p>
     </div>
     <div class="glance-cell">
       <div class="glance-k">What I designed</div>
-      <p>Pause: a discreet, real-time support app for dysmenorrhea, anticipate &amp; prep, one long-press <strong>Pain Mode</strong> for relief, and dignified assistance through Silent SOS and Privacy Mode.</p>
+      <p>Pause: a discreet, real-time support app for dysmenorrhea, anticipate &amp; prep, one-tap <strong>Relief Mode</strong> (first called Pain Mode, renamed after testing), and dignified assistance through Silent SOS and Privacy Mode.</p>
     </div>
     <div class="glance-cell">
       <div class="glance-k">My role</div>
@@ -2308,7 +2323,7 @@
     </div>
   </div>
   <div class="glance-row">
-    <div><div class="glance-k">Context</div><p>SID M.Des, Semester 2 · solo, 8 weeks</p></div>
+    <div><div class="glance-k">Context</div><p>SID M.Des · solo, 8 weeks</p></div>
     <div><div class="glance-k">Lens</div><p>Inclusive health · dysmenorrhea in public spaces</p></div>
     <div><div class="glance-k">Research base</div><p>78 survey respondents · 4 in-depth interviews</p></div>
     <div><div class="glance-k">Scope</div><p>5 core task flows · app + Pause Space pod</p></div>
@@ -2402,7 +2417,7 @@
     </div><!-- /fp-body -->
 
     <div class="fp-proto-link">
-      <a href="https://www.figma.com/proto/1bZvlh731s90BIhFPa15SC/Copy--22-11-Pause---Pause--A-Menstrual-Health-Support-App--Copy---Copy-?node-id=6005-13&starting-point-node-id=6005%3A13&t=AkrAK8LaG4DhwDu2-1" target="_blank">↗ Open the Figma prototype</a>
+      <a href="https://www.figma.com/proto/1bZvlh731s90BIhFPa15SC/Pause--A-Menstrual-Health-Support-App--Copy---Copy-?node-id=6069-1891&amp;p=f&amp;t=Ut5KYanhJkr4y6LS-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=6004%3A2&amp;starting-point-node-id=6069%3A1891&amp;show-proto-sidebar=1" target="_blank">↗ Open the Figma prototype</a>
     </div>
 
   </div>
@@ -2432,7 +2447,7 @@
       </div>
       <div class="stat-card">
         <span class="big">79%</span>
-        <span class="small">of our respondents reported zero institutional support</span>
+        <span class="small">of my respondents reported zero institutional support</span>
       </div>
       <div class="stat-card">
         <span class="big">54%</span>
@@ -2446,7 +2461,7 @@
 <section id="research" class="fade-in" data-length="long">
   <div class="section-label">Research</div>
   <h2 class="section-title">Multi-layered<br><em>discovery</em></h2>
-  <p class="lead-text">We conducted secondary literature review, a 78-person survey, 4 in-depth interviews (including disabled users), and a contextual enquiry on a college campus, building a full picture of lived experience.</p>
+  <p class="lead-text">I conducted a secondary literature review, a 78-person survey, 4 in-depth interviews (including disabled users), and a contextual enquiry on a college campus, building a full picture of lived experience.</p>
 
   <div class="research-grid">
     <div class="research-card">
@@ -2526,7 +2541,7 @@
   <div class="personas-grid" style="margin-top:40px">
     <div class="persona-card">
       <div class="persona-header">
-        <div class="persona-avatar">N</div>
+        <div class="persona-avatar"><img src="data:image/jpeg;base64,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" alt="Portrait of Nandani, persona (stock photo)"></div>
         <div class="persona-info">
           <h3>Nandani</h3>
           <p>Age 25 · Master's Student · Severe Dysmenorrhea (8–9/10)</p>
@@ -2553,7 +2568,7 @@
     </div>
     <div class="persona-card">
       <div class="persona-header" style="background:#2D1B4E">
-        <div class="persona-avatar" style="background:var(--periwinkle)">R</div>
+        <div class="persona-avatar"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEBAYFBQUGBgYHCQ4JCQgICRINDQoOFRIWFhUSFBQXGiEcFxgfGRQUHScdHyIjJSUlFhwpLCgkKyEkJST/2wBDAQYGBgkICREJCREkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCT/wAARCADIAMgDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDP0bwnHLZqdgORXHeLfDn9i3rMIsxvyK9S8KXSy6RGc9FwazvGVvFeWYYgMUOa87nady7X0PNtO8PG/i83btB7VupoENlZMwQZA61a065jtbYjgVi+IfFQigeOJsnpVRcpsp2iiC5t1uIyi4DVl33hW5a2MkRJbGcVf8EtJql/vuWyhOPpXqsuhQpZFgoyoqp1HB2JUVJXPnqztWS9CyDAB5z2rqY4ohFwe1R+KrEWOoSOiEK5zkDpWHNeSRjhiQa3+NXRn8OhTvsPcPt6Zqpt5xWjHGAN8o6jNXbLTbS63SFnGMYXHU+57d63inYzckjKgt97dOM81pJbxKu04H1pbuaCBcQ/vFBwRt4z7+9Vpg05V4lbYehzgCh079RKbGXdqEl2p09R0qtJAyKC2Bn3q2bpkwvmN6fL2NJDcDc0crNk8D8feqUEhc7Kq2743Y+UdTVlUO3gHFTeWxGGGMcYx1qQiO3UOshX1X0ocAUzLmHPSou1ackJYEoF+bkPuxxUMmnykeYpVlJ5I7fWptYq5RoNWjp8wDEJkLy2CDiovKGSGbb74zQMhpc0EYpKADFOWkxQDigGPYcUU0tRQI9f8N+IPssbWwk27uma1Lq4e4hdC+4sK8j07VWjuo2ZjjpzXpemXEE1ur7xnHrXBVp2OmErnN6pdS2pZMkdq5G9d3ckk4zmui8US+XcvzkE1zcriQYrekrK5nN6nV/Dy9SG7MT9GNe3WkyT2ZXIxivnXQ3a2vEYEgZr0mbxhHp2lhZGyWA46gj09/pXPXpty0Lg1bUb42ey+zsscayOcnzMgKPcHvXnLwRyyBQCM8DIzz/WtHV9dvtdmUOQsbfOIgM47c+lTWuhTXkz/Z5N2wAqFHJPf+tddKmqcfeMZSdSVonPzxzxzKdjYXuRyOasSRIJnVroQNKv8TcEnHUdhW5e+Gr5yGjQq0bAqm3gn3PpU0fwn1Wceb58SlvvCY9/wzVSxFOO7LjhKstkcbNKbUmFWRgp+8hyCf60rXMzqkRVDEMfLGox+nfmtbxB4PvfDtyBOkcq7gny5wTjOOaoWMz2pG2KNnhfzELn0OSD/ntVxmpK6M503B2ktRLe0hmmkHmFdgyCSBkd/rTJIFeKW7QjZ5mCjDBU9asi+tjbiNQoiT5n3MN7HGPlGPbkfjUMQN2WjgWURAByG5PpnFWZiWch8mSYygruCmMnk+4qjNIXlBLMwJ4J6irSadk4kfZyykAZww7HHTn2qCGErKRIwWNTy3rz2o3HZE6SNbKNsgBXgjtVm2X7YSUlVZcZXPRvr7VWuIkZWWCRWJbhcYPU8UliBFKglbC56E4//VTEXvMIj2SyPGyr8oA+8fqP61HLDFKQrjHfdGOc9+K1NNiaZHjmS3khGSFY8sfbuOlVr2wnj3fIVIb/AFZG0r789RWbZokZraVKTuhYSjJGVHXHtVaW1ZCfu8dcV0tvsaM5ZHUD58Nkk9P8PzqnfQxyEgIMdSRwfxqeYrl0MAjim4qeWMZzGdy1ERVEDDRSsKKBiqSpBHaum0zXRBbKpYggVze2nxZzgVLimNOxpazftfOGrPiJDjNX4rZWj561SlTbJsHJziiNrWB9zRhl8tkYKc9vetOWJbouLq++zeWwDqB6nsfQd/8AGqWkwyzXSTSyENtyCxC5wMdT26c1Zj1d9LuUguLaC5hddpRgDuOT82R9R601FESbZBAIY7+dRKfLQ7N6tkBAegr1f4c6IJbW6v8Ayv3bjbGHHP1rifB/hO41jWUjnEcNuB55ijbduBPC++eK960bT0toEhjULGo+6BgVwY3EW/dx3PRwVBW9rIgg8O2mIyYI2YDqV/Wrp0eMIAI1GB/dGBWmqYbJGAKdgEHnmuBQvudcq8uh594q8DrrcTIduGIPHfH9fevM/Evwj1KzQ3FmWuUGQUGAw/xr6FmiLCuT8Va3Y6HHsmlElw/Cwqefx9BWsJ1oP3CW6VRfvFqfMtzZy6dL9nvoJoZAclWGCR9KuWWqXUEkE9vEu2JVjBC8cZ+9789/avSte0jVvFFszHQIAhHyMxKycdx715vqmm3Xh6V0uIpoWfKfLJgNxnPuMEGvTpV1LR7nBXw/JrHYzDOXIjQuc4JB5y49KfDJPFlstlDu2uPlbPUEe9RxO32mOSIyI24EFTk59R71oWzWgSRLi5kBkAJBXJyD09uprouc1iCa5gZ5JbaMRREAiInODnt7CtK6tYtSmllsY8lIhI4Y45Aww+veqhtrTyEkwoMUxSRWbBdTgjHv1q6f7Nmk3WhuYpTj5ZnVi59iqjHHFHMLlK9qJopI/Jm3RSglMjJHqMetaWk6jPbEwahOksJOAhA5+hI/z0rFecpFmEsib96jB+U9wG7EelJeTPeEkHfswCB3Pr+vak9RrQ37iw+3TBoIwhDApIAAD0Pb6jmq8cvkzCzulG52wWwFUjHT/wCvmq+jTzG1lC3CJIv3Q4OQeCCCOn41fSyi1Rd8pdXYjgDgHgZP+emKh6FrUx7qygZ2NrN5gGB0469zWdKWZiz5DZ6HtXQLYf2YZLlSJYZAYmG0nGR1HbNQXbRX9owNgY5927zUyVIwAB0+Uc859qaZLRhEbienrRUgjc5GwgL1HfNFUSSNHgUxfkbNbM2mlRzVGa2MZ55FTcdxpuSF4NWNK0yXUL8BWQjGQzD5c47/AIkD61TaPcwwDgcdK6TSGWOKKGONXEoZpPNIHzDOARnp0poGy1p10iOmnlLfYyETH+JmHAzwTn1xxWfb2NlJckyXEAihDjG75mAzkA+h7d+tPt70yyslzAsLAmJ5B8qyNu6H05J74zmsyci/vZmt41zvCqFAXyyfU9Ox/KmSj0D4Vzx/8JHM1ouYPJIZsH5W4x1617XaTkAADGK8L+GQuLLUGizuDHLYYHjHqO2a9y02IyID2rwsdf22h7uES9grm3APNTke9QzMIeScAVHLeraLzxisqbWormXYCCTU+0SVupEaMm2+hznjn4gPpcb2elkG9IxvIyI/8TWN4L8MvPM2t67KZJz8483+E+p963dQ8KWrai1/JEWcfMoI4J7HFcj438T6horWtlYRn7RdZSFyMiNu7e7c8elawqOfuRNHShBcyOw1/V7bSmVpXSGEjh5HCZ9sGuT1vRdM8e2jrZXdt9pwPkZtwBzwQRyD1/Oue0n4X6jrVyLzxLqzM55W3QGaV+vUk4QfWvVvBHgKx8NREW67DIckHDN9SamrCMHenL3vwHSqS5bVY6fieSxfD++0m+t9HezH9oXRaa3nhnU4CqQy8gdfQ8+lcVqnhrUdG1Ka1ubOUPF/ASGOOcH3719J+OvA0murFdWV15F7briMtkKecjkcqfcV5P4o0zxBdoq6ui3Etnl5VOFuWTpvVwAJFB/EV00cRLmSk/68jnnQjKLcUedW6rcIIvk+Y7ndmwE+uBke5HatC2hghin82S3aREKxRqcFG4JOcHcPlwOed2as6voYsXin8jDzI20yzABxgHOR1645I6c1Xa1i0+xeC8KOs4WSN0bIRtpyDjocsmQfSu9TTV0cDpuLszRuoUig+zzRmV5B55eLjdG4BBK9yp4PfpWDNpv2CSGUToC3IIzk++CKmS9SyAnS5mkkUKGjlQMkh7jP938j1p8+oR3c+2NfIspslbdpDIoOffkH688VaMmRJL5zHyHW2kYFj5YYYPYH1Bx+taI8Sm10uW0ktoWMjqV3L0HOcEYxXOtdfKiNISq8HjnHsauX10WsYYS5b5ss3BV/Q56jvTsK+prwaxa3lgtkVeFmDNIwy46dl9uee1RNpTKjNaX4cudqKGKZIP3Tu49OD1zV/StIgighjuWQoJsiZRktwMpkdR0NaUmnKkDSs+bNJNylmxKo5HA74xWTdjVK5yms2kjOb4xbIpW2uqjAR+mMdulFaOq6lLJDkwGSR0Ks5GFkUr1xj7wwDRWkW7Gco6mhfQhAawbkKW+bt+tdBqDNg4PPvWFPH83zc56kDOKSRlcqWSPPcrFkYbHVc4Oa6ix0mxsXnvLkpcTKm1IAS5Vs4OQDz26Hv7VhWwWC4WeBnJUgHaNuDjnH8qjury+uNTN/bNLDubAYDbvOMYAHU4PQU7FgmqtDM1pvzZElghYfKcdTjj3x1qNYzHFLaJHJHPLKJpjt6IBlVH/fRP5UlxI4tXhvoI45QQVdYwNw7dO2Oag/ty52yJIA0hPEp5cADbjPpt4pjOq8FXq6dqbRxXHmgElG2YJzgMcdjn+Ve83niXTPCmkRSXsuZSgIjH3m96+ZbC4ddRi1BN0jr+9mQAjavGW9x/k17F4Vi07xCDrutyLO7ktHC5+WNQeOPpivNxlNKSmz08JLmhyFXUdd8ZeLrgnTLGS3swflJOB7c9zVK51bVPDupwtqecHAJHQ1qeKvi1p+kr9ntI3kLD5IYTsyvPzM38I7gDqPSszQLTWfGthFdXy2ENrchm2PbuZQAfl2MW79c1i6d480lZHRCryycE7s9j0qaDWNKgulIdWTgjuKiu/DWlapdxXdxCBcRJ5ayKMELnJx6Vg/DhJNLim0yaUSBDkEHiul1FJbcF4yQprmb5dUU4+9y3t2GwaHp+mrmCMMf7xOSat2pBm4rlr/AFm5s1CJIA0hAGfU8URza1at5kiCVfVOCKj2i3SNfYSatKR6DPDG1v0GcV5T8WrqPRtFjvgAJY7lAjDqOpb81BFdZYeJlusQMxV+mDXPfFDw5L4i8K3UcYJmgxcxAfxFc5X8VJFXOtCdSMrWMaGHqUYyi3ucVdeF4/EXheKSQF5Zo0nMyDG2QqCdvtzjj0+teVXhubJ7rT3Kn59rA/3gSM/hk/nX0L4Y1vTr7SbZbZx5SqoWJuJYB0IZepUeo6D2ryrxA0WgXs66lZmdT+62hB8spJJJJ7nqDW+FrVFJxkh4mjTlFNO1upxd213qsqkw4lhhAUBQAwXANUrqJ7Z1DIY3HVWHI9Dit+O4S+MsqQywNJbySQNF8gR1AOTjOVIBUjjkg+1Zlsv2m4X7VGf33yAs2SD2x+WK9iLPFktbIowW73OURfm6gH+VPktpYoxhgYX5znkEcYPoRRa6lNarsU/J6ensPb26Vo32pxXen71P79mBkVlAOR0YEdj0P1qiR63M9xdRxW7qiyoikqNoJGPy6fpVzVL5kna3kkOWU7SBkOxGB09/TvmsiA3hihngiZ1h4VuuPwqd9Xub+5gjuFYtG42oFAIYnqPfP8qlopG1ZM2oWN3ZtApFysaRysM7JFHynPYkcUV0QhM0FppttGJogm4umVPXJyB0xz9DRWPPY15EzEuTLcsxUFgvJwM8VTMJ343EEnAJ6H61rogjUhyV4zgdzUFzEmN4AYAbsDtW5xIp2rx755thECDawfpknAzjt/MmpNSl0wwWDxX80F9bRjbHBGVEZA++xz175HPSp5L5rawkthIyC4AYArlZAOOcc9uPpmsYx2qq0plincgKYGchzg/wt/T0pM2iiC3EuoRul9cMFchopjyByQeP7vP4Vm2GnyTy+b+7WNJAjGQ4Hft3HHPpkVutq8VwwuMoQkQEcDkYGGACgY7DPt1PrWdfXFtezSS2sL29uEVNkj7iWIy/buRwO3FCY7FfyruOzW7i81YnBQOAQJAOT9ff6Vt6PrNxHpM0SSMo2FM56A1lQ3IvYo4nv5I2Xd8snCg/y5/pUnhsebd/ZGKje2PaoqpOOptQbUrLqXvCtiupai093CJgWBVCOvpk+ntX0J4X0iSKA3NznzHXgYwFH07fSuS+G3ha23G+kUP822MdgB3r1VViih2jFeRiantJeSPVpR9lDl6s88Osp4b1+ZrjKQOQit6d62tW8b232IRyTjZgsuDXD/FZZ5r1orVhygbGcEE5GfyFcr4S8L6truqQWzySfZ4yGl3OSoUHn65rNQThzN2N20pr3bnf+FvB2t61dQa5rd+5DHzYrNThUHVcj9f516daQ/ZkIk5HcmuS1HxVZ+FowkRWa5Y7Y4lOeegzj+VZVxBreuQC717Vo9NhY8WhlETAc8MTwpwMgDLcUQg5LmJqJ3tN6fidTqdtpd3fY02aBNTQbysco+cDqHUdvfqK3U8u5sI5V/iXOD1B9Kwvh94T0PTvM1LTLBo/tKg+dOrCZgR0O4kj1/GuhNs1qssPWMElD7GlOlZc3RmMqq5lT6rv/Xoedav4N0q2vUmnt/8AQpJhiSJjHJauxxkMOQM4/rXP+J4ozoF3Nc2aaq2nhInFxkfaYWVXTdtIJZQR+K54ya9F8Rhf7B1FWBKm3kzgZONpz+lcPps7674VD3Ko0upsz4HGVxtUfgoAqaE3HVvY2rRVRWtuePtrFq+iT29tbfZGXKSAEtlWbkAMc8EDv7nOOMcLbySp5UhUllAyODnGfpVjxJoN14f1IRXPPmpvDL3zwR+dZ8KqB5okKsrDGOua9+DTjzI8KacZcr3Fmiezlktp4QHUkHd1FIpRyQxKrjBwKsEfa5UkfdIy4D8/eGf501rSZ/MnBjKIOWDKM9unetEZlqx2WTmWG4lRx9142IOexIqG6S4a5Mzb5C5yHPBPNPZILq2i8n5ZFG1xjOff6flV+CwjZVVr6PAXchHPvgjqKlspK5qTXN1Db20VjKkGxfmSOT94/cjd0z7UVTTVLizd43kEbMA6PGoJyAO/f86KhItnQXl0gYlQATxWfIjTOcBVjViCzk7cfh9RTWZppMLGx96gaLZ5geQhCnCjJI9vatDlS6hqNwbFYrlrZZIS25FbO1jnpnuOvFZdwLae2a6mlVHDZEKA5G5eAD6DHf1+tT6nJMsH2LfI0KOSpJyAMDGB2IPX65o1C/hvY4rGO3gjIwySLyRzyreozyPTNI2RiRW8rQvMI2eKP+LHH0/OomVtoIORz0OcGukvLq7kt7bT5YoooVd0RYhjc/BG7Hb0+tZMsS/YmkZCJjIpBPYbeBj3659qExtFaCDe8nmOY48csBw2O1SvImn3MUtu+4Ak5H1/wxVUXdwkZj8xwjdR/n60xlKp82Qeop2vuJO2qPon4fa1A+kw7GGcZrsjqIkiO1vpXzX4O8TTaa4tvMIx9z3HpXqvh7xSuousL/Kx9TXgYvDyhJtbH0WFrQqxXcs+LLMyvDNGpeTlX+nb+tcneeKbuFj4f8OLmfBe5uF68Dn/AICK9Vv/AAz/AG1px8iUxygcEV5M/wAMZdKv5HutTmV2Y52Js3A9Ru5owsocv7z5F1eeTtS3/I0fD1xpumeWyQy614gaT5GMhVYOeXYj7ox2+8eegxXomieHpdWnTUdfuoJpkCiOEINsYB4CL/CB69T3Nc74Y0m3sEZYyuWO5mzksfUseSa9A0TTwzKclR9KqdfmlyxQp040YOfNeXft6HR2KLFFtToO9PudrRNk8ipWRYowAMYrJ1O/FrDIzNjiuqb9nCzPCp3q1OZHO+KFS70e9tmkaNZomRnXqqkYJH4Zryz4c3tzLqUdg7+atjG2LYkLu5xmPPUY5wfXtXR+MPEgTTZUSTDS5Xj070/wL4SivfCz3U+6C7umM0M6HDwgcIQfwz75rz6b5YPm6ntyVrW6HP8AxY8OrfaTJqVlGZRARMGUdAfvD6Ec49RXiEiiNyEbcv8AC3qK+qdJWTU/Ca3MixSm4BaQH7pyf/2vzr5q1oxzM3l26wmJ3jwgPIDd89xx0r0svm7Om+h5uPgnaaKHmvIkYH8Oc81JOplk3d9oycdT61V+ZiAT06A09EkZ9qqzN6DrXpWPOuTREwBjv2txjB6fjU0d29xNmUqWA+8B1/8Ar0isskkjMoYgdcd/WmeVEISxYFzwB0xznNJjSJcyFGZMsMkZB5FFaGj2kephhEgWVDhlLfeHr9aKydRJ2ZvGk2ro7saJuOUjGRx9PeoLrTTAoyFVscHsM8c16NZaYqx42cn86zfEFjDb2cruowq7mOORRzHLoeW+II3ktmEm20t0+bgZMxJyAo79R7DqawdPWJLe5hmib7WxzGx6Lt52n6nFTXt5cXV9j5xlD5aSNxH16e+P1NVdPlm+eEEMWkzyec4x1/GtbaFIf/al1LEY5mUruBAZevGMg9jg0lzqTyyMY8xlogkh4O9BjC49iOKhvJWilNsyvGYuCrjBUjtUQudjuVBWR1wT0C57AUrFXK53BxlQN3YjipbmNYwoDZJzn1B9Pf61FLj5iBxuwDkkUsMMsykohbHH+f1qiSIFkbIJBByCO1dr4Y1kT7Tu2XEfBxxn3rj2BkiaUDABA61NFcTadI0KqPNONpHXJ6Y9ayq01ONjbD1nTlc+hPC3xAW0ZIb1to6b+oP1rtNYs7LxFYi5tmRn28gH7wr5rs/EXlyNaX/7qZDtY9s9x7HtXW6F4pvdGYNaXBkhP3oycivJqYZw0R68asalpxev9bnomnaStjNlW49G5rq9PvTGAFxketeZQ+PbeZxJhkc/eU1rRePbMJlUOfpXN7OadzeTU42Z6Ld66beElpBj3rzXxf4zL744n3SNxjPArD1zxnPekpCzKncmuPurt5nIBJJ6n1rdQlN3mzGEIUvgWpJqF9JfyLGWLBRj617lHDLb+GHgtV/eJZ7VAOOduB+teS6B4dkNiutSgmKG4VQm3O8dzjvg4/WvXdHuoVtY4A6y28q5jkByP936DtWOIkrpLobQi2rlfwjNA/h2CxRhkRBVB6MMdPY+o9a8t+IPw9t7LUZr633Ja3R+c9RBKf4iP7p9e1eg67HP4f1GHU7cAwXEmHjxwJMH5h/vAcj1+tat9HBqMO4xKyyLtZSPXsaiNaVN80ROlGWj2Pm3xB4Ym0KGL7UgwX2idDkD2PqOuCKl8JaFPqmsRW1pbPqAZwZoIWGTGOSd54H1Net6h4ck0qSW0Fh/aOlvkpGVDmE/3cHqv8qX4feHdIXVL7SNbiFm2swFLfT4cg7Acliy/d6cc9Qa9XC4uVR8j3PNxuFhTi6kdinJ4Ds9O1OLw7rTBob4n+zQDLcMhxyGYfIuCeMgnp2Nc9qXwevLr7QmladrEN7ZNtlD2oEdwv8AfjO/H4ZGc9K9ostM8TTeE7jTALPwvcWcuyzmhInAt17nPOcA8/Sm3m/UTYeKNAuP7euI0+yS4vfJswBnfK69yOeO2Qea9K6PDVSSPnOXwZr+mRC6ht0vbV2VA1owJ35wQQM7SDx6Z6UV9I3Wn213bLd6XaQaw66uWjjtW8hbbIAc7h1ZQDyeDuxRWbjFm8cTNIqy2+3BRRxmuW8R2/2mzvEwSZImQ9euCOP0/KumupfQ8Hrz2rmvEl3Da2Esk0oQqp+YnAFSkJHg19bSIq+chS4fG0k4C9cj8sY/Gs6aKSGTaylW+8pHp2NaWuX8+o3Am2BVkBKc5JXtU1u0VyYDcRPPb2yqrbTgt1J59Oo/CtXoapXM24ubi7PmzzmSQ9WI5PUVVmG1mUx7DnJxVi/nW8uCsFusIZjtVfQn5R+A/rSaiCskYY8iJRn+8McH8RSQ2H2OWZRHEvmORnb6YGTjtVeOM4ZhII2UdCSCe3FaOmuRNbxYikO7OxyVXOOCSOaqRxRzS7ZJfKC/eYgn/PamSTWdrb3M5txPjcMI7DA3Y6fzqVNVu7FSGMm/JCzRSbW4464J/EYrPhGAWYEHgg9gasS2tzBvU7igU53Dtn0+tAFJm3HOMD0q7pupTWjhBIwTsCeKokAHjp70UpRTVmVGTi7o7CDUd4BkQN7ir0eoqF2qD+JrltJutxETNyOme9b0cIYAiuCpDldj1KNTmVy75skx46VZtLJmkUdWY4HFU42eLAGOe+K6bwbGkmrpPO2RCC4B9e1c83yps6ormZ6ToOki202KK4XYiJtjj7r/ALR96rWqCwvZYc7YGbf8vQSDnI+oz+IqaG+lvpPLiP1bso9TS668UMdnHGTkSDc394YOc15u7OlaOxe8UBLyytyzbI450lzgEKegJ9gSDVbTpzI0sTFQ6y5ODxgj/wCsaVblLmHypcMpXBB6EVjWsradrrQNJlZE3xSE8uOhH1Hf8DTScmTpGNjrJAjnLEBe5PAqRYdd1Tw0W05R4YvIbg7pryJXZ4FOSxHVcjnB6YP1rnpvEcskAuNAvba6lKuFVIS7EryzKzfLgDocHr261S0b4heGbjUovEV1/aH9rTQ/Z3t0mUpcxjguFyFcj0HPTANe1gcM4Jze58/mGI57Qjsjrrq50G01W08YW76hqcl+q6cG0/MsB9SVH0/Spbr7J4ZvmsNTubKDQ9SIsbHTLazIyWxvZ2H1OfbHpVjTUk0yafTrGx0/SdAmgDWl5byhJDM/H3D39PwqPSv7QhiuvD8n9oxLaRiOHXL10Z55m5JRT6AnH0IruseaVNUt7ax8Ftbai6+FLJbrYVteWeEMdoBH8UgAJ6miltPMn8H2J8MomumS5ZlutVPyr8zbpSD6HIA96KEVoYUlyI4WZ2Cqqkk+gHOa8Y8U6rP4nvJSXk+yQ5byV43EcLn8a9L8XThNCnjaTyxKjLkdTxnH8h+Neb63ZrYWlte27M6SRKJs9Wzzn86mJsjlWhaWfzEG6KFdzKTjI9/rXQ+IpLHw9b2Y0aSK6aRQ84Kh4whGRG3r1x+FUtLspb5DNbIXcfMVH/LRF65Ht1pdLXTtLeObV085JyWaBSflUEqAce/v6UTZtBPcy53095PtMNq1osmC0CPvUeoUnnHtVO4ubWaPasD+cZAxkZuoxyMduasatLb3Mrz2dsIrfOAOep+pJ/M1Ti8gQYkZldyc9xjAx+uacVoKTEnnEsgAjWGHPAjUdP5n86YwjcEoxU8fK3JJ781G5ACgNuwPTFCMI33LyQcg9KoksooKQxO3lksCrEArg98/WnnzpnlYy7SvynJ69utVkkMRyESTI5UjIoZ/mYsCoPO1eMH8aBi3NnLCdxGV6bu2ar4q4sVxcMIwwbcMHPQD1p7aaoszctdw/e8tUGTk4zjP+eaEJ6FKNmRwy8EHius0m6E8S5JB71j2OkNMMkGtG2tpLSXIBK9x6Vy1mpKx24dSg7vY31jDdyK6Lw1Ywqrzzs5GcAA4z9a5u3YOoKnn0rp7QmC3SMjBAycivMrPSx7FJJu51MWprGvlwgIvtWbqeoPNcRAuCFGQM+4qpH5kh2jJzzThplw8ok2k49fSueMVc1lobtu7zqpBIzxWR49sNWvorS00S6tEvU3SGORwsrLgjKE8Dvn8K1rKb7Mu0JuYDOK2NKl8QWNrdXkcGmtcX0wtdMjuJAoA28szdTkgnABOFrtwNK9S/Y8zM6zhTsup518Hru407XZU17T5ppB+5tZLlyBHM2VMaE9S2RkDONua9Js9A0K20G+Y+E0vBYQusFusbF5VbPHOcEnJA5IUgnk4G9NosVza6fYStBcXtnvuQ1qPLCkLtYg/wFiSgJ5AJPUVRmXXLTw3awav4isdKvLy+VVNmgP7stxDEMZLYwM9uTXs3WyPnZScnc5Kb4ZXd5baDbafqNrosZ3Xcmk6g4uGikJyuwEcEAAH8aTUdH8WeLre4vZTFq8mh3TLZu8ZthcOCNxQKQGUEYyfeuzC6dcfEN5U8OXj3VjZkDU52IhUY+6ueCfmOT9a5zVtStIvAd5PrnjCZ1vbwkT6aDhBv4ijx2G0jP1qk2ybmprdxZvB4U07xPcyWV9PMHXTdM4jeQEYDEfwLkUU4f2zb614dtNF0i2TS4rZBLeXpBnVcdB3ycAn60Umhcxy1xotx4q1CP7IjNa2pywxw7DnGenLbfwX3rzrXtS0610mTTln864juJIwFGUVAxx83Q8EdK9r8b61Z2Pgm/sdLd/PaHY8luvywoSA2W6ZwcYGTzXiUfhCG81eGwjfy823nyvg4LZzx2A6DjgVzxfc7optXK2lLPoF3JLPPMkduoYeUQNxPIU+gJHPtxXMXR+3q08k0cZZ85YkZbqeB0HfPTrXUeL4ku9MttRlnCu6+VIi8hnUYD8dQRj8a5OGGLUtQ8hVk2EBEGRnI759DzTjrqbTfQt2k2nxQrDMJLiUbirxkgKSPl64zzWZqOnz2Mi+fA8O8bgHHapZdMvbNGuzBIIIXC+Z2DdQM9O1V7zUbq/ANzcPLhiw3nJBNaJGTK6nb0ApwZeCVBx1HrTMY61Km1kO/kjgUxDo5lgfdHnB556imtLlTx7Hk80qhAuHUg+tIsQdn/eKqopbJ7+w96AJbUGTZCgGXkGTjpzj+tfQ8Phjw1ZpCLbUot19H5Vlbi3ikjjRQNz7XIaRmIPOcc9sCvn21lhtYA0iNI0ucYONoxg8dzycV31t4O019It9U8V38y3esuP7OcMd6KBxntgnHHGOPWqjuZVdtzU1fwedAvHijJntDho7hIiqHPbnI4PHBPpms86ehbIXvU/hbVPGujaZcWVvFcy6ZDLJFNbXUCyCMNjLY6le+V6V6T4Rk0vVtWOnaVoFws9qqi+uWAKW7kZG0t95T1GCT9a4sRh5r3oanfhcbBLlq/ecfoPg2SQrdXMbRQjlUIwX/D0rcbRl35wfxrtIltr23W5t5BLExIDAEcgkEYPIIIIINZeoAKcLxivHnzuXvHt06kbe4ZUFtBbclATT3n8z5UXApzfNwMZqzaWoPJXmhRCUjL1e9g0TS5b+4jkZFZU+XgkscDk8AD1NWPhtq6r4eTUZ9GjuPLnXTrGGFM3ChlyDuc4yRkseAACfatf+z9G8Q6gnhnUre+mEkX2t2t2MaRKp43uCDyegrdv7bw7ofhW9Rlez0bb5WLfcZZGfAOCcnJB2j6mvZwUeSne2rPnsxqe0qcvYybix0/SfBVzb+INTFvbajP5KLpzGVlyxPlh+S7Z3ZPTJNba6WbPV9E0yz0FZrLToMDUblgfs/GAqDu5wMntmporO5sY9C0/RdFthpcah5JLk5a0Xg4UdS5yeahhu7R9f1zUYdWu9UlsYfLOnQ58u3OM7R6yEqfpmum7Zw2MmS8kWLxPqF1rra7bgNDFpmngfus5AjyOrEED25qlc22rQ+FNAttE8N6XpYeRWeK9IIs1OTn3b5v1pt79o03wBmBbDwK95c7mMjBpFXPX3cgD6VW8SNoc/ibwvpd42saveRBXjWLIiJBH7yT8VzWsUZsdqJ0C6+KNst5rl9c6jb2xK2cQIhUbWyx4xnDfyoq/YS65L49vjH4dsLOxSHC3r482Q7V49ccn8qKbMmyK1vNMtNCvLCeJFM8DxSTfedVYEE5PXivJvDlpHBqrSazOrW8RkgtTKCQ+ImPOOoGEP1Ira1jU7eK0hW8co8+1eDkDOSev0A/GuLvl1TUb/AMqaE2yxfJAm3akcWN24nvngk98156d9D2407XfcxtYujm7sSqyRtOZYmAxs69O2CCPypfDk9pbTia6kJgiO/CIN24dByO9aniSxsrK1tV+1LJcTIWcY+ZVz8uR2+pxn6Vzj+RAbmK3eVoGI2eYgDMP8a2g00Kaa0ZLf6vf3lvHaSea1jG+5YQc+meR36VXvNOtwrTadcedFux5Z/wBYo9T7e9XbW33abfXNxM1tGvMMYyFkYkZx9AP5Vh73hdkywYnDAHtWiMWRspRirZDDjBqWE+XtYJuz61FnJyeT1J9auWd0yRSw7A0cnc9UPqDTBEYncRGHA2k55HT6VfiglWxwkOIrlyJLg9AFAJUdh6+pqoVTzFHzNnvXc22hJbeHLoXyjTtRDpLZQpIzSyoCAxxnA4PX3oQpaHM3MFxZXlgl7pxihkCmODZgzKSAeeoP65r2/QdG+16Xf+GbHQ54/wCzmM1jqGsESLJKecjuByOnqfSvMNO0i/ns01Sy860msjuS4v0Z12qM8YB54r0qC7g1vR9B8YxprGv39sFjktLKTbGJTw24dODkfRh2q4HPX2HXdtBfafBrV/4nmF/o6bdSsdJUTrIehBHB9evTn0pl54av9H02xn8Fwa/Jp+ostws0TANZEH7rI3Ow55XkcH0rrZ518Ka/FqbR+HNF0fUlH2mSY7biSU9BkcHsfzpiRxS6jf8AhTWta17VjqOZreSG3MSQJyQqyrxnj8x71bbOdMr2niae/v5YNVSbT9Qs7dgtiCojv+Mh0P8AC/HPbnnjkQzXn2uCGdoZYDKm/wAqVdskfsy9jn8D2zVS68HRaxpc1kvha6s9U0cFbC4vtQw1wB33qc44HX296q2KaheOms6xFp91qtpC1qPsFyHmhzkYZfuuO+Djv6Vz18JCrqtGdeGx0qGm67F2BSX5Nbmm2/mkDaSSR0FcrpeoPbPpun6mWk1K5d45HhhMaxY+6ZYzzHnpnlc11w0uHVbcaY2o/Y/teV82JgWZVOXCEH0BGe2a8qeEnGajJbns/Xqc6blF7GrZXGraR4elfW/stm0sso3oAUsrfBw7nkMwAz7kgVFpllNpHhzSLTwxZm/juZvOku788xqeWmYHncewq/fyXb+X/Z62d7FduiQ/apMQwxKuS4HJkJPTHXA6AZqCLVNK1jxg8EOr3NzdaVES1jD8sKOTtLN/ebnAHQV6qVlZHhc19WOWXTrzxjeXUWq3l3daZbbW0+LPlQkg8nsZDzx2rFvL29tfA1/d6i1l4Me5mJVo8NJEpI+ZiOsjfN+dWtGm1nWdG1zdpcXhaedmEEowZSSD+8f1bPrXL29/4dvfBd7pyyy+LZ9MYyy+ZkmWQEuPr3HfpirjEiUhvip9Jg0Xwzax6NfeKizK0UspJGcAmR/qGJ5rY14+Jo/F2myx3um6bowUCUNgSOcsNoP4r3FZktz4p8V/D+J9Oij8OXCMFCOuPLjBxxxkfLg9B0qh4z03w9L4e0jWfEerzXUmnlQ0tqxPmScA9M/xL6itkjMsY0XTfiTK194nvbi7vYiIrLJMagqDx1H8Boqv4o8SabaXug67pnhc6nJdbRHchMvGvDdgT0Y0VRDi2cb4g0j+1LK0vQ7HCDCg/KHB2n6HofzqDStXNyIU1m6823iIt47h14RiCFBI5I4GetFFeUldWZ9AnZ3RxXiuadNYkW4lMhl/fO+0ENnkY9qjYWsKiTLTiQYRn42qAADj65ooraPwoyl8TIdUuJ7+KGBRvitQVUqOCM9T7/8A1qyPIkVPN8tvLzjOOM+lFFaoxaBAQrfLk8c+lTQ5i3FjtJ/MUUUyS5ZQTEfbYdgS2YMxY9MHrivbZ7Wwe/0jxJ4Y0oandXRRZtSlkxFAijBJU8cjI+q0UVSRlVehqT2UNh4vhmvLvUdfj1hRGlraxYs4EGMljnpnB+hNa9iF0fW7jwvqOo2VnZ6kjJp+m6XCUlRcHLFxwD1H1Aooq7HI3e1w0jR3g0y98Ny6Tb2KWrMdPu9YmW6aZ+Tv2HnHf6E1Xj1D/hKdOk0OfxXePruktvlGkRGAuAcbMHg9h9QD3ooql3IuRNBH4ltYfF2neFdUm1uwPlCC+uDA0oHBJHQ8E/qOwq1Lp13poXxJo2i+H9NuJ8HU0uJTuUdSdy8H6/j60UUJ6jehW1vw9YXtrc+KfD8Q1rX54jFFLbz9AOCBzjcBx74xxWN8JrnW54rnSxpEJtTczmS/lXgKZEMsS+5Abjnkc0UUpPQuB1mvz6Bomr2HjaK21fWJbpRbW/2U7okXbj7vbIz+Iq/q02vab4lsptF0jTINNvDvvblwElJJ5+pxg9OxooqLalydlcxdSOleH/iEl7qviW6ml1JPKg08EmME4HHp8w9utQ6Bdz6d4x1DRtH8LrY6fKpma+xgSucMP5sOpoorVbXMmR6FoeoSJrmkeKtfiuhd7hHBGQGjjOV4HHqvbrWb4cvfC3/CG6rpWjabPqyaYzOYblcmR/vcAj1U9utFFUJO6bLFzqHi7W/ANtcaVpsOlXiyhBDMoASMEjjd04welFFFOKuS58rtY//Z" alt="Portrait of Radhika, persona (stock photo)"></div>
         <div class="persona-info">
           <h3>Radhika</h3>
           <p>Age 22 · Undergrad · Deaf & Mute · Temp Fracture</p>
@@ -2626,10 +2641,10 @@
       </div>
       <div class="feature-card">
         <div class="feature-phase">Phase 2 · Respond</div>
-        <h3>Pain Mode</h3>
-        <p>One long-press activates instant relief tools: haptic breathing, audio relief, Pause Kit locator, and AI companion, all requiring minimal cognitive effort.</p>
+        <h3>Relief Mode</h3>
+        <p>One tap on the floating Relief button opens guided breathing, the Pause Kit, Pause Space and Silent SOS. It was first called Pain Mode, until P2 asked "Why is it called Pain Mode?" in testing. So I renamed it.</p>
         <div class="feature-sub">
-          <span class="feature-tag">Rapid Relief Trigger</span>
+          <span class="feature-tag">One-tap Relief</span>
           <span class="feature-tag">Pause Kit</span>
         </div>
       </div>
@@ -2643,33 +2658,25 @@
         </div>
       </div>
       <div class="feature-card">
-        <div class="feature-phase">Phase 4 · Clinical Hub</div>
-        <h3>Telehealth + Passport</h3>
-        <p>Connect with specialists. Generate ICD-11 GA34 certified clinical documentation, a verified medical card usable at college or workplace for leave applications.</p>
+        <div class="feature-phase">Phase 4 · Consult</div>
+        <h3>Consult</h3>
+        <p>Compare specialists side by side, book a slot, and find your upcoming appointments in My Consultations.</p>
         <div class="feature-sub">
           <span class="feature-tag">Doctor Access</span>
-          <span class="feature-tag">Clinical Passport</span>
+          <span class="feature-tag">My Consultations</span>
         </div>
       </div>
       <div class="feature-card">
-        <div class="feature-phase">Phase 5 · Data & Insights</div>
-        <h3>Smartwatch Logging</h3>
-        <p>Passive HRV and stress tracking replaces manual logging. A Correlation Engine links lifestyle patterns (sleep, stress, food) with pain intensity trends.</p>
-        <div class="feature-sub">
-          <span class="feature-tag">Wearable Sync</span>
-          <span class="feature-tag">Correlation Engine</span>
-        </div>
-      </div>
-      <div class="feature-card">
-        <div class="feature-phase">Physical Space</div>
-        <h3>Pause Space Pod</h3>
-        <p>A bookable physical rest pod: warm indirect lighting, acoustic panelling, reclinable chair, heat therapy zones, and accessible controls. Located via the app.</p>
+        <div class="feature-phase">Phase 5 · Pause Space</div>
+        <h3>Pause Space</h3>
+        <p>Find and book a nearby rest space on a map, with calm cards showing walk time and key features, and a clear Get directions step.</p>
         <div class="feature-sub">
           <span class="feature-tag">Wheelchair Access</span>
           <span class="feature-tag">Sensory Design</span>
         </div>
       </div>
     </div>
+    <p class="future-note"><strong>Future ideas, not built or tested:</strong> a clinical passport for leave applications, smartwatch logging and a correlation engine.</p>
   </div>
 </div>
 
@@ -2683,7 +2690,7 @@
     <div class="flow-step">
       <div class="flow-dot"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="12" height="16" rx="2"/><path d="M9 5V4h6v1M9.5 11h5M9.5 15h5"/></svg></div>
       <h4>Onboard</h4>
-      <p>Sync wearable, set clinical profile, add support circle</p>
+      <p>Set your pain profile and add a support circle</p>
     </div>
     <div class="flow-step">
       <div class="flow-dot"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></div>
@@ -2693,17 +2700,17 @@
     <div class="flow-step">
       <div class="flow-dot"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg></div>
       <h4>Respond</h4>
-      <p>Long-press activates pain mode, breathe, kit, space</p>
+      <p>One tap opens Relief Mode: breathe, kit, space, SOS</p>
     </div>
     <div class="flow-step">
       <div class="flow-dot"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14z"/><path d="M12 9v6M9 12h6"/></svg></div>
       <h4>Validate</h4>
-      <p>Telehealth consult generates GA34 Clinical Passport</p>
+      <p>Consult a specialist and keep bookings in My Consultations</p>
     </div>
     <div class="flow-step">
       <div class="flow-dot"><svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></svg></div>
       <h4>Learn</h4>
-      <p>Correlation engine improves future cycle planning</p>
+      <p>AI insights surface patterns for future cycle planning</p>
     </div>
   </div>
 </section>
@@ -2759,36 +2766,6 @@
       </div>
     </div>
 
-    <!-- Screen 5: Clinical Hub -->
-    <div class="screen-item">
-      <div class="screen-visual" style="background:white">
-        <div style="padding:16px 14px;height:100%">
-          <div style="font-family:'DM Serif Display',serif;font-size:18px;color:var(--navy);margin-bottom:4px">Reports &amp; Validation</div>
-          <div style="font-size:10px;color:var(--text-light);margin-bottom:14px">Medical documentation</div>
-          <div style="background:var(--navy);border-radius:14px;padding:16px;margin-bottom:10px;color:white">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-              <div style="font-size:16px"><svg class="ic" viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v2a5 5 0 0 0 10 0v-1"/><circle cx="20" cy="11" r="2"/></svg></div>
-              <div style="font-size:12px;font-weight:600">Clinical Validation</div>
-            </div>
-            <div style="font-size:10px;color:rgba(255,255,255,0.6);line-height:1.5;margin-bottom:10px">Connect with verified doctors and get professional GA34 documentation</div>
-            <div style="background:var(--petal);border-radius:8px;padding:8px;text-align:center;font-size:10px;color:var(--navy);font-weight:600">Browse Specialists</div>
-          </div>
-          <div style="background:var(--blush);border-radius:14px;padding:16px;margin-bottom:10px">
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
-              <div style="font-size:16px"><svg class="ic" viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M9.5 12h6M9.5 16h6"/></svg></div>
-              <div style="font-size:12px;font-weight:600;color:var(--navy)">Medical Validation</div>
-            </div>
-            <div style="font-size:10px;color:var(--text-mid);line-height:1.5;margin-bottom:10px">Generate certified reports for leave applications</div>
-            <div style="background:var(--navy);border-radius:8px;padding:8px;text-align:center;font-size:10px;color:white;font-weight:600">+ Generate Report</div>
-          </div>
-          <div style="font-size:9px;color:var(--text-light);margin-bottom:4px">Your reports can be used for:</div>
-          <div style="display:flex;flex-direction:column;gap:4px">
-            <div style="font-size:9px;color:var(--text-mid);display:flex;align-items:center;gap:4px"><span style="color:#4CAF50">✓</span> College leave applications</div>
-            <div style="font-size:9px;color:var(--text-mid);display:flex;align-items:center;gap:4px"><span style="color:#4CAF50">✓</span> Workplace medical leave</div>
-          </div>
-        </div>
-      </div>
-    </div>
 
     <!-- Screen 6: Pause Space -->
     <div class="screen-item">
@@ -3009,7 +2986,7 @@
             <p class="bench-note">Totals combine all 3 participants.</p>
           </div>
           <div class="ev-card">
-            <h4>What the gaze told us</h4>
+            <h4>What the gaze showed</h4>
             <ul class="ev-notes">
               <li><strong>The insight card led in B.</strong> It was the top area in Concept B (<b style="color:var(--petal)">17.98s</b>, 49% of attention). In A the Capacity Heatmap beat it (15.71s vs 12.65s).</li>
               <li><strong>B was found faster.</strong> The insight card was first seen at 0.20s in B vs 0.46s in A, for all 3 participants.</li>
@@ -3098,7 +3075,7 @@
           <div class="finding-id">UI-05</div>
           <div class="beat-toggle-group" role="tablist" aria-label="UI-05 before, finding, and after">
             <button class="beat-toggle is-on" role="tab" aria-selected="true">Before</button>
-            <button class="beat-toggle" role="tab" aria-selected="false">What we learned</button>
+            <button class="beat-toggle" role="tab" aria-selected="false">What I learned</button>
             <button class="beat-toggle" role="tab" aria-selected="false">After</button>
           </div>
           <div class="finding-panels">
@@ -3112,7 +3089,7 @@
             </div>
             <div class="finding-panel">
               <div class="fp-heading">Global "Get Relief" FAB</div>
-              <div class="fp-body">A persistent floating action, visible from every screen, consistent with Pause's design system.</div>
+              <div class="fp-body">A persistent floating Relief button, visible from every screen. "Pain Mode" became "Relief Mode", because P2 asked why it was called Pain Mode.</div>
             </div>
           </div>
           <div class="finding-caption" style="padding:0 20px 20px">"Move the critical action to where the user needs it, not where the feature happens to live."</div>
@@ -3122,7 +3099,7 @@
           <div class="finding-id">UI-01</div>
           <div class="beat-toggle-group" role="tablist" aria-label="UI-01 before, finding, and after">
             <button class="beat-toggle is-on" role="tab" aria-selected="true">Before</button>
-            <button class="beat-toggle" role="tab" aria-selected="false">What we learned</button>
+            <button class="beat-toggle" role="tab" aria-selected="false">What I learned</button>
             <button class="beat-toggle" role="tab" aria-selected="false">After</button>
           </div>
           <div class="finding-panels">
@@ -3146,7 +3123,7 @@
           <div class="finding-id">UI-03</div>
           <div class="beat-toggle-group" role="tablist" aria-label="UI-03 before, finding, and after">
             <button class="beat-toggle is-on" role="tab" aria-selected="true">Before</button>
-            <button class="beat-toggle" role="tab" aria-selected="false">What we learned</button>
+            <button class="beat-toggle" role="tab" aria-selected="false">What I learned</button>
             <button class="beat-toggle" role="tab" aria-selected="false">After</button>
           </div>
           <div class="finding-panels">
@@ -3172,18 +3149,18 @@
         <div class="ev-eyebrow">5 women aged 23 to 28 · 5 tasks · 12 issues found, 2 high severity</div>
         <h4 class="ev-title">What I saw, <em>and what I changed.</em></h4>
         <p class="ev-lead">Every session was logged task by task: what people did, what they said and what I observed. Issues were merged across participants and ranked by severity.</p>
-        <div class="issue-table-wrap"><table class="issue-table"><thead><tr><th>ID</th><th>Issue</th><th>Participants</th><th>Severity</th></tr></thead><tbody><tr><td>UI-05</td><td>Pause Kit and SOS not anchored in the IA; "Pain Mode" naming confuses</td><td>3/5</td><td><span class="sev high">High</span></td></tr><tr><td>UI-01</td><td>No persistent "View Plan" entry; insight timing unclear</td><td>2/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-03</td><td>Weak CTA and text contrast on primary actions</td><td>2/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-04</td><td>Bottom nav behaves inconsistently on focused screens</td><td>2/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-06</td><td>Pause Space cards too dense for their size</td><td>2/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-11</td><td>Support Mode has one editable message template only</td><td>2/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-07</td><td>No way to view past consultations or leave feedback</td><td>1/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-08</td><td>Specialist cards lack comparison info</td><td>1/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-09</td><td>Break in flow between in-app map and directions</td><td>1/5</td><td><span class="sev high">High</span></td></tr><tr><td>UI-12</td><td>Pause Kit checkout does not confirm mode and total</td><td>1/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-10</td><td>Contact selection needs an unsignaled double-tap</td><td>1/5</td><td><span class="sev low">Low</span></td></tr></tbody></table></div>
+        <div class="issue-table-wrap"><table class="issue-table"><thead><tr><th>ID</th><th>Issue</th><th>Participants</th><th>Severity</th></tr></thead><tbody><tr><td>UI-05</td><td>Pause Kit and SOS not anchored in the IA; "Pain Mode" naming confuses (now Relief Mode)</td><td>3/5</td><td><span class="sev high">High</span></td></tr><tr><td>UI-01</td><td>No persistent "View Plan" entry; insight timing unclear</td><td>2/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-03</td><td>Weak CTA and text contrast on primary actions</td><td>2/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-04</td><td>Bottom nav behaves inconsistently on focused screens</td><td>2/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-06</td><td>Pause Space cards too dense for their size</td><td>2/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-11</td><td>Support Mode has one editable message template only</td><td>2/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-07</td><td>No way to view past consultations or leave feedback</td><td>1/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-08</td><td>Specialist cards lack comparison info</td><td>1/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-09</td><td>Break in flow between in-app map and directions</td><td>1/5</td><td><span class="sev high">High</span></td></tr><tr><td>UI-12</td><td>Pause Kit checkout does not confirm mode and total</td><td>1/5</td><td><span class="sev med">Medium</span></td></tr><tr><td>UI-10</td><td>Contact selection needs an unsignaled double-tap</td><td>1/5</td><td><span class="sev low">Low</span></td></tr></tbody></table></div>
 
-        <h5 class="ev-sub">What we heard across five sessions</h5>
+        <h5 class="ev-sub">What I heard across five sessions</h5>
         <div class="recs">
-          <div class="rec"><b>1</b><div><strong>Findability and terminology <span class="sev high">High</span></strong>Pause Kit was hard to locate, and "Pain Mode" / "Relief Mode" naming caused doubt (P2, P4, P5).</div></div>
+          <div class="rec"><b>1</b><div><strong>Findability and terminology <span class="sev high">High</span></strong>Pause Kit was hard to locate, and the "Pain Mode" name caused doubt (P2, P4, P5).</div></div>
           <div class="rec"><b>2</b><div><strong>Missing continuity <span class="sev med">Medium</span></strong>After creating a 7-day plan, users did not know where to revisit it; consults had no history (P1, P5).</div></div>
           <div class="rec"><b>3</b><div><strong>Visual hierarchy and clarity <span class="sev med">Medium</span></strong>Weak CTA contrast, crowded Space cards and competing Home cards (P2, P3, P4).</div></div>
           <div class="rec"><b>4</b><div><strong>Navigation hand-offs <span class="sev med">Medium</span></strong>No clear directions after booking, and inconsistent cues for contacts and modes (P3, P4, P5).</div></div>
         </div>
         <h5 class="ev-sub">Six recommendations</h5>
         <div class="recs">
-          <div class="rec"><b>1</b><div><strong>Simplify Pain Mode / Relief Mode</strong>Plain, symptom-based labels, with Pause Kit anchored in one predictable place.</div></div>
+          <div class="rec"><b>1</b><div><strong>Use one clear name: Relief Mode</strong>Plain, symptom-based labels, with Pause Kit anchored in one predictable place.</div></div>
           <div class="rec"><b>2</b><div><strong>Add a persistent "My Plan" loop</strong>Keep the 7-day routine on Home, with "Today" vs "Predicted" labels.</div></div>
           <div class="rec"><b>3</b><div><strong>Close the Consult loop</strong>Upcoming bookings, post-consult feedback and history.</div></div>
           <div class="rec"><b>4</b><div><strong>Clarify icons and interactions</strong>Familiar labelled icons, explicit tap vs double-tap, stronger active states.</div></div>
@@ -3216,7 +3193,7 @@
   <p class="learned-lead">Testing changed the product more than any single design decision did. These are the lessons I am carrying into my next project.</p>
   <div class="learned-grid">
     <div class="learn-card"><div class="learn-num">01</div><h3>Put relief where the eye already is</h3><p>Users never looked at the header, so the SOS and Relief icons placed there were invisible. Critical actions need to live in the user's path, not in a corner.<span class="evidence">Header: 0.00s of fixation in both concepts</span></p></div>
-    <div class="learn-card"><div class="learn-num">02</div><h3>Naming is part of the interface</h3><p>"Pain Mode" itself confused people about where the Pause Kit lived. Plain, symptom-based words did more than any visual change.<span class="evidence">3 of 5 participants, UI-05</span></p></div>
+    <div class="learn-card"><div class="learn-num">02</div><h3>Naming is part of the interface</h3><p>"Pain Mode" itself confused people about where the Pause Kit lived. P2 asked "Why is it called Pain Mode?", so I renamed it Relief Mode. Plain words did more than any visual change.<span class="evidence">3 of 5 participants, UI-05</span></p></div>
     <div class="learn-card"><div class="learn-num">03</div><h3>An average can hide rough edges</h3><p>A SUS of 70.0 looked average until I saw individual scores from 40.0 to 97.5. The spread showed me whom the design was still failing.<span class="evidence">SUS range 40.0 to 97.5, 95% CI 43 to 97</span></p></div>
     <div class="learn-card"><div class="learn-num">04</div><h3>Small samples give direction, not proof</h3><p>With 3 eye-tracking participants nothing reached significance. I learned to report that honestly and to decide on UX goals, not on one chart.<span class="evidence">All p &gt; 0.05, n = 3</span></p></div>
     <div class="learn-card"><div class="learn-num">05</div><h3>Accessibility is not final polish</h3><p>Weak contrast and a cropped dark header changed what people could find at all. Contrast and hierarchy have to be designed in from the first screen.<span class="evidence">UI-03, UI-04</span></p></div>
@@ -3235,17 +3212,17 @@
     <div class="outcome-card">
       <div class="big-stat">5</div>
       <h4>Core Task Flows</h4>
-      <p>Onboarding, 7-day prep, pain mode, support mode, and clinical hub, each designed for low-effort interaction during distress.</p>
+      <p>7-day plan, consult, Pause Space, Support Mode and Relief Mode, each designed for low-effort interaction during distress.</p>
     </div>
     <div class="outcome-card">
       <div class="big-stat">2-in-1</div>
       <h4>Physical + Digital</h4>
-      <p>The Pause Space pod and the app work as one ecosystem that addresses menstrual pain and disability needs together.</p>
+      <p>Pause Space and the app work as one ecosystem that addresses menstrual pain and disability needs together.</p>
     </div>
     <div class="outcome-card">
-      <div class="big-stat">GA34</div>
-      <h4>Clinical Validation</h4>
-      <p>Users can generate documentation referencing ICD-11 GA34, shifting the proof burden away from the individual and toward institutional accountability.</p>
+      <div class="big-stat">12</div>
+      <h4>12 issues found, all redesigned</h4>
+      <p>Think-aloud testing with 5 participants surfaced 12 issues. Each has a redesign; re-testing them is the next step.</p>
     </div>
   </div>
 </section>
@@ -3254,19 +3231,18 @@
 <div class="closing full-width fade-in">
   <div class="closing-inner">
     <h2 class="closing-title">Pain should not be the<br>price of <em>showing up.</em></h2>
-    <p class="closing-body">Pause is more than an app. It is a claim that menstrual pain is a design problem, one that public spaces, workplaces, and digital products have failed to solve. Until now.</p>
+    <p class="closing-body">Pause is more than an app. It is a claim that menstrual pain is a design problem, one that public spaces, workplaces, and digital products have failed to solve.</p>
 
     <div style="margin-bottom:32px">
       <span class="tag tag-dark">Kanishka Saxena</span>
-      <span class="tag tag-dark">2nd Sem · 25080141009</span>
-      <span class="tag tag-dark">SID M.Des Semester 2</span>
+      <span class="tag tag-dark">SID M.Des</span>
     </div>
 
     <div class="links-row">
       <a href="https://www.figma.com/board/JaK7Anf9MuXPF5mwqxdSao/UXresearch_Affinity-Mapping?node-id=0-1&p=f&t=WYpbr7wPrfnUtD1g-0" target="_blank" class="link-btn filled">
         <svg class="ic" viewBox="0 0 24 24" width="1.1em" height="1.1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg> Affinity Map ↗
       </a>
-      <a href="https://www.figma.com/proto/1bZvlh731s90BIhFPa15SC/Copy--22-11-Pause---Pause--A-Menstrual-Health-Support-App--Copy---Copy-?node-id=6005-13&starting-point-node-id=6005%3A13&t=AkrAK8LaG4DhwDu2-1" target="_blank" class="link-btn filled">
+      <a href="https://www.figma.com/proto/1bZvlh731s90BIhFPa15SC/Pause--A-Menstrual-Health-Support-App--Copy---Copy-?node-id=6069-1891&amp;p=f&amp;t=Ut5KYanhJkr4y6LS-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;page-id=6004%3A2&amp;starting-point-node-id=6069%3A1891&amp;show-proto-sidebar=1" target="_blank" class="link-btn filled">
         <svg class="ic" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.500 0 2-1 1.500-2.200-.5-1.200.2-2.300 1.500-2.300H17a4 4 0 0 0 4-4C21 6 17 3 12 3z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.500" r="1"/></svg> Interactive Prototype ↗
       </a>
       <a href="#" class="link-btn">
@@ -3287,6 +3263,7 @@
     <a class="cta-btn primary" href="mailto:kanishkaasaksena@gmail.com">Send Email</a>
     <a class="cta-btn" href="https://www.linkedin.com/in/kanishka-saxena-designer/" target="_blank" rel="noopener">LinkedIn ↗</a>
     <a class="cta-btn" href="https://kanishkasaxenaaa.github.io/Portfolio/index.html" target="_blank" rel="noopener">← Back to Work</a>
+    <a class="cta-btn" href="https://kanishkasaxenaaa.github.io/Portfolio/sales-command-inbox.html">Next case study: Sales Command Inbox →</a>
   </div>
 </section>
 
