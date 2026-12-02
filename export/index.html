@@ -7,7 +7,7 @@
 <title>Kanishka Saxena | UX/UI Designer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Playfair+Display:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <style>
 
 /* ─ TOKENS ─────────────────────────────────────── */
@@ -124,9 +124,9 @@ body.cursor-hover #cur-ring{width:48px;height:48px;border-color:rgba(143,170,139
 .ey-bar{width:22px;height:1px;background:var(--sage);opacity:.75;flex-shrink:0}
 
 .hero-h1{
-  font-family:'Playfair Display',Georgia,serif;
-  font-size:clamp(2.6rem,4.2vw,4rem);
-  font-weight:400;line-height:1.08;letter-spacing:-.022em;
+  font-family:var(--ff-d);
+  font-size:clamp(2.5rem,4.1vw,3.9rem);
+  font-weight:500;line-height:1.06;letter-spacing:-.035em;
   color:#e8e6e0; /* 14.5:1 ✓ */
   margin-bottom:1.2rem}
 .hero-em{font-style:italic;color:#9dba99} /* brightened sage: 5.4:1 ✓ */
@@ -745,6 +745,10 @@ button{font:inherit}
 [data-theme="light"] .about::before{opacity:.5}
 [data-theme="light"] .proj-tag.coral{color:#a3361f}
 [data-theme="light"] .about-big-q{color:rgba(69,107,67,.28)}
+
+/* headings: one colour, no italic accents */
+.sec-h2 em,.work-intro-h2 em,.about-h2 em,.contact-h2 em{font-style:normal!important;color:inherit!important}
+.hero-h1 .hero-em{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
 </style>
 </head>
 <body>
@@ -802,7 +806,7 @@ button{font:inherit}
       </div>
      <h1 class="hero-h1 fu d2">
   I design for how<br />
-  people, systems &<br />
+  people, systems &amp;<br />
   services <em class="hero-em">work<br />together.</em>
 </h1>
       <p class="hero-desc fu d3"style="max-width: 520px; text-wrap: balance; line-height: 1.6;">I’m Kanishka, a product designer who turns messy problems into thoughtful, tangible digital experiences. I work from research and systems thinking through to interfaces and prototypes, and I use AI to take ideas far beyond the Figma file.</p>
@@ -1024,14 +1028,14 @@ button{font:inherit}
       <div class="proj-accent clay"></div>
       <p class="proj-kicker">Sales Command Inbox · Product Design</p>
       <h3 class="proj-title">An Inbox That Knows What You Owe Today</h3>
-      <p class="proj-desc">An independent redesign of the Gmail desktop inbox for a chocolate-business sales manager. It shows what must close today and what is at risk, with every alert traced back to its source email.</p>
+      <p class="proj-desc">An AI-assisted, commitment-aware inbox for sales teams. It turns email conversations into commitments, tracks who is waiting on whom and flags operational risks, with every suggestion traced to its source email. Designed in the context of Gmail.</p>
       <div class="proj-tags">
         <span class="proj-tag clay">Product Design</span>
-        <span class="proj-tag clay">Research</span>
-        <span class="proj-tag clay">Design System</span>
+        <span class="proj-tag clay">AI-Assisted UX</span>
+        <span class="proj-tag clay">B2B Workflow</span>
         <span class="proj-tag clay">Functional Prototype</span>
       </div>
-      <p class="proj-note">Independent concept · Not affiliated with Google</p>
+      <p class="proj-note">Speculative concept · Not an official Gmail feature</p>
       <a href="https://kanishkasaxenaaa.github.io/Portfolio/sales-command-inbox.html" class="btn-case">View Case Study
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10L10 2M10 2H5M10 2v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
